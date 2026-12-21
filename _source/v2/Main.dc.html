@@ -30,6 +30,11 @@ a{color:#111}a:hover{color:#555}
 .marq-track{animation:marq 110s linear infinite}.marq:hover .marq-track{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){.marq-track{animation:none}}.reel:hover{background:#FDEAF5}
 @media (max-width:760px){.hdr-soc{display:none !important}.hdr-tag{display:none !important}.hero-grid{grid-template-columns:minmax(0,1fr) !important}.two{grid-template-columns:minmax(0,1fr) !important}.three{grid-template-columns:minmax(0,1fr) !important}.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.navlinks{display:none !important}}
+.btn,.soc,.chip,.pcard,.card,.rthumb>div,a[data-pop],button[data-g]{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
+.btn:hover,.soc:hover,.chip:hover,button[data-g]:hover{transform:translate(-2px,-3px)}
+.pcard:hover,.card:hover{transform:translate(-3px,-5px) rotate(-.4deg);box-shadow:9px 10px 0 #111 !important}
+.rthumb:hover>div{transform:translateY(-6px) scale(1.04) rotate(-1deg)}
+@media (prefers-reduced-motion: reduce){.btn,.soc,.chip,.pcard,.card,.rthumb>div,button[data-g]{transition:none}.btn:hover,.soc:hover,.chip:hover,.pcard:hover,.card:hover,.rthumb:hover>div,button[data-g]:hover{transform:none}}
 </style>
 </helmet>
 <div style="width: 100%; background: #fff; --head: {{head}}; --script: {{script}}; --pop: {{pop}}">
@@ -37,13 +42,6 @@ a{color:#111}a:hover{color:#555}
 <header style="border-bottom: 2px solid #111; position: relative">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap">
 <a href="#top" style="text-decoration: none; display: flex; align-items: baseline; gap: 10px"><span class="scr" style="font-size: 40px; line-height: 1">Michaela</span><span class="blk hdr-tag" style="font-size: 14px; letter-spacing: .18em">The Balanced Teach</span></a>
-<nav class="navlinks" style="display: flex; gap: 22px; font-weight: 800; font-size: 14px" aria-label="Main">
-<a href="#favorites" style="text-decoration: none">PBL Drive</a>
-<a href="#new" style="text-decoration: none">Claude</a>
-<a href="#month" style="text-decoration: none">January</a>
-<a href="#shop" style="text-decoration: none">Shop</a>
-<a href="#about" style="text-decoration: none">About</a>
-</nav>
 <div style="display: flex; gap: 10px; align-items: center"><div class="hdr-soc" style="display: flex; gap: 6px"><a class="soc" href="https://www.instagram.com/middle_teacher_syndrome/" aria-label="Instagram" style="width: 44px; padding: 0; justify-content: center; box-shadow: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a><a class="soc" href="https://www.tiktok.com/@middle_teacher_syndrome" aria-label="TikTok" style="width: 44px; padding: 0; justify-content: center; box-shadow: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M13.2 3h3c.3 2.2 1.7 3.6 3.8 3.9v3c-1.5 0-2.8-.4-3.9-1.1v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></svg></a><a class="soc" href="https://www.linkedin.com/in/michaela-arabia-a662818b" aria-label="LinkedIn" style="width: 44px; padding: 0; justify-content: center; box-shadow: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="currentColor"/><rect x="6.3" y="10" width="2.6" height="7.6" fill="#fff"/><circle cx="7.6" cy="7.2" r="1.6" fill="#fff"/><path d="M10.9 10h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3 1.2 3 3.5v4.3h-2.6v-3.9c0-1.1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.8v3.8h-2.6z" fill="#fff"/></svg></a><a class="soc" href="https://www.pinterest.com/Middle_Teacher_Syndrome" aria-label="Pinterest" style="width: 44px; padding: 0; justify-content: center; box-shadow: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12.4 5.6c-3.7 0-5.6 2.6-5.6 4.8 0 1.3.5 2.5 1.6 2.9.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.4-.3-.4-.5-.9-.5-1.5 0-2 1.5-3.7 3.8-3.7 2.1 0 3.2 1.3 3.2 3 0 2.2-1 4.1-2.5 4.1-.8 0-1.4-.7-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.2.9-.1 2.1 0 2.8h.6c.4-.6 1.1-1.9 1.3-2.7l.5-1.9c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.9-4.3z" fill="#fff"/></svg></a></div>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" style="min-height: 44px; padding: 0 16px; background: var(--pop); color: #fff; border: 2px solid #111; box-shadow: 3px 3px 0 #111; font-weight: 800; font-size: 14px; font-family: inherit; cursor: pointer">Menu &#9662;</button></div>
 </div>
@@ -89,14 +87,14 @@ a{color:#111}a:hover{color:#555}
 </section>
 
 <section style="padding: 30px 0 34px; background: #111"><div class="wrap">
-<form style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px" onSubmit="{{noSubmit}}">
+<form style="position: relative; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px" onSubmit="{{noSubmit}}">
 <label for="q" style="font-weight: 800; font-size: 18px; text-align: center; color: #fff">Looking for something?</label>
 <div style="display: flex; align-items: center; gap: 10px; border: 2.5px solid #111; box-shadow: 5px 5px 0 var(--pop); background: #fff; padding: 0 14px; min-height: 58px">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#111" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg>
 <input id="q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Try PBL, Claude, Poe, free, agenda slides, Black History" style="flex: 1; border: 0; outline: 0; font-size: 17px; font-family: inherit; min-height: 54px; background: transparent">
 <sc-if value="{{searching}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearQ}}" style="border: 2px solid #111; background: #fff; font-weight: 800; min-height: 40px; padding: 0 12px; cursor: pointer">Clear</button></sc-if>
 </div>
-<sc-if value="{{searching}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; font-weight: 700; color: #fff">{{resultLine}} <a href="#shop" style="color: #FFD3EC">See them below</a></p></sc-if>
+<div id="q-drop" hidden style="position: absolute; left: 0; right: 0; top: 100%; margin-top: 10px; z-index: 30; background: #fff; color: #111; border: 2.5px solid #111; box-shadow: 6px 6px 0 var(--pop); max-height: 420px; overflow-y: auto"></div>
 </form>
 </div></section>
 
@@ -156,11 +154,20 @@ a{color:#111}a:hover{color:#555}
 </article>
 </sc-for>
 </div>
-<p style="margin: 28px 0 12px; font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #cfcfcf">See Claude in my classroom</p>
-<div class="three" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-<sc-for list="{{claudeReels}}" as="r" hint-placeholder-count="6">
-<a class="reel" href="{{r.u}}" style="color: #fff; border-color: #fff; background: transparent"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>{{r.t}}<span style="margin-left: auto; color: #bdbdbd; font-weight: 400">{{r.v}}</span></a>
+<p style="margin: 30px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #FFD3EC">Watch Claude in my classroom</p>
+<div class="marq" style="position: relative; overflow-x: auto; padding: 4px 0 14px">
+<div class="marq-track reel-track" style="display: flex; gap: 18px; width: max-content; padding: 0 4px">
+<sc-for list="{{reelLoop}}" as="r" hint-placeholder-count="12">
+<a class="rthumb" href="{{r.u}}" target="_blank" rel="noopener" style="flex: 0 0 168px; width: 168px; text-decoration: none; color: #fff; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; aspect-ratio: 9 / 16; border: 2.5px solid #fff; box-shadow: 5px 5px 0 var(--pop); overflow: hidden; background: #111">
+<img src="{{r.img}}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#111"/></svg></span>
+<span style="position: absolute; left: 8px; bottom: 8px; background: #111; color: #fff; font-size: 12px; font-weight: 800; padding: 3px 8px">{{r.v}}</span>
+</div>
+<span style="font-weight: 800; font-size: 14px; line-height: 1.3">{{r.t}}</span>
+</a>
 </sc-for>
+</div>
 </div>
 <div style="margin-top: 26px; background: #fff; color: #111; border: 2.5px solid #111; box-shadow: 6px 6px 0 #FFD3EC; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px; max-width: 640px"><span class="scr" style="font-size: 30px; color: #A3125F">new to Claude? start here!</span><strong style="font-size: 18px">My FREE Claude Guide</strong><span style="font-size: 15px; color: #333">Step by step, with the exact prompts I use to plan faster and get my evenings back. Beginner friendly, with an advanced level when you&#39;re ready.</span></div>
@@ -341,13 +348,15 @@ class Component extends DCLogic {
         { t: 'The Teacher Helper Project', img: '/_blob/1c8b83eff3818492d49b7954340e5aaf', hook: 'Set it up ONE time, then just say the name of a move.', d: 'The playbook I drop into Claude so it plans, differentiates, and writes the way I do.', u: TC + 'claude-guide-the-teacher-helper-project/', addon: 'Add My Daily Board at checkout for $24', tint: '#FDE0F0' }
       ],
       claudeReels: [
-        { t: 'Backwards planning', v: '10.5K', u: ig('DZdWKfXh55X') },
-        { t: 'Claude adds photos to my Canva', v: '8.2K', u: ig('DazQIb2zTvd') },
-        { t: 'Claude builds my content plan', v: '6.3K', u: ig('DV36MQkk3RD') },
-        { t: 'My annotation packet skill', v: '6K', u: ig('DbvxI8TT2KU') },
-        { t: 'History posters with Claude', v: '5.8K', u: ig('Dc6Y1Uvz0KY') },
-        { t: 'End of year planning', v: '5.1K', u: ig('DWANJH3AH3l') }
+        { t: 'Backwards planning', v: '10.5K views', u: ig('DZdWKfXh55X'), img: 'img/reels/DZdWKfXh55X.jpg' },
+        { t: 'Claude adds photos to my Canva', v: '8.2K views', u: ig('DazQIb2zTvd'), img: 'img/reels/DazQIb2zTvd.jpg' },
+        { t: 'Claude builds my content plan', v: '6.3K views', u: ig('DV36MQkk3RD'), img: 'img/reels/DV36MQkk3RD.jpg' },
+        { t: 'My annotation packet skill', v: '6K views', u: ig('DbvxI8TT2KU'), img: 'img/reels/DbvxI8TT2KU.jpg' },
+        { t: 'History posters with Claude', v: '5.8K views', u: ig('Dc6Y1Uvz0KY'), img: 'img/reels/Dc6Y1Uvz0KY.jpg' },
+        { t: 'End of year planning', v: '5.1K views', u: ig('DWANJH3AH3l'), img: 'img/reels/DWANJH3AH3l.jpg' },
+        { t: 'My Daily Board in action', v: 'NEW', u: ig('DhA2StUxIbU'), img: 'img/reels/DhA2StUxIbU.jpg' }
       ],
+      reelLoop: [],
       month: [
         { t: 'Dr. King Mini Unit', d: 'Lessons, readings, annotations, and art', img: '/_blob/b296cb0002da521c167285ffe2969b94', tint: '#DCE6FF', u: TC + 'dr-king-mini-unit/' },
         { t: 'Malcolm X Mini Unit', d: 'Ready to teach, start to finish', img: '/_blob/01fd7c9bbb5c5f068179657e22f1240d', tint: '#E9E1FF', u: TC + 'malcolm-x-mini-unit/' },

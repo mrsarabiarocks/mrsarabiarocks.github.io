@@ -33,6 +33,26 @@ V["shown"] = groups
 V["tabs"] = [dict(name=g["name"], key=g["key"], bg="#111" if i == 0 else g["tint"], fg="#fff" if i == 0 else "#111", tint=g["tint"]) for i, g in enumerate(groups)]
 V["menuOpen"] = False
 V["q"] = ""
+V["reelLoop"] = V["claudeReels"] + V["claudeReels"]
+
+# search index for the dropdown: every product, section and video, one entry per title
+def low(*a): return " ".join(x for x in a if x).lower()
+IDX, seen = [], set()
+def add(t, u, sec, img="", k=""):
+    if t in seen: return
+    seen.add(t); IDX.append(dict(t=t, u=u, s=sec, i=img, k=low(t, sec, k)))
+for p in V["products"]: add(p["t"], p["u"], "Claude for teachers", p["img"], "claude ai " + p["hook"] + " " + p["d"])
+add("Free Claude Guide", "/free-claude-guide/", "Free", "", "claude ai free guide prompts beginner")
+for m in V["month"]: add(m["t"], m["u"], "January: Black Excellence Month", m["img"], m["d"] + " black history excellence")
+for g in V["allGroups"]:
+    for p in g["items"]: add(p["t"], p["u"], g["name"], p["img"], p["k"])
+for q in V["quick"]: add(q["t"], q["u"], "Quick links", "", q["s"])
+for r in V["claudeReels"]: add(r["t"], r["u"], "Video", r["img"], "claude reel video instagram")
+for t, u, k in [("PBL Drive + Best Sellers", "#favorites", "pbl project based learning drive best seller"), ("Teacher Toolkit Drive", "#favorites", "toolkit drive back to school"),
+                ("Reviews", "#reviews", "reviews"), ("About Michaela", "#about", "about me"), ("Brands: work with me", "/mediakit/", "brands media kit ugc partnership")]:
+    add(t, u, "On this page", "", k)
+for e in IDX:
+    if e["i"].startswith("/_blob/"): e["i"] = IMAP[e["i"][7:]]
 
 # 2. template pieces
 helmet = re.search(r"<helmet>(.*?)</helmet>", SRC, re.S).group(1)
@@ -46,8 +66,6 @@ rep = [
     (' onSubmit="{{noSubmit}}"', ' id="search-form"'),
     ('value="{{q}}" onChange="{{onQ}}" ', ''),
     ('<sc-if value="{{searching}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearQ}}"', '<sc-if value="{{true}}"><button type="button" id="q-clear" hidden'),
-    ('<sc-if value="{{searching}}" hint-placeholder-val="{{ false }}"><p ', '<sc-if value="{{true}}"><p id="q-status" hidden '),
-    ('{{resultLine}}', '<span id="q-count"></span>'),
     ('onClick="{{g.pick}}" style="background: {{g.bg}}; color: {{g.fg}};', 'data-g="{{g.key}}" data-tint="{{g.tint}}" style="background: {{g.bg}}; color: {{g.fg}};'),
     ('<div id="{{g.id}}" style="margin-bottom: 36px">', '<div id="{{g.id}}" class="shopgrp" data-g="{{g.key}}" {{g.hide}} style="margin-bottom: 36px">'),
     ('<article class="pcard">', '<article class="pcard" data-t="{{p.t}}" data-k="{{p.k}}">'),
@@ -122,38 +140,39 @@ assert "{{" not in page_body and "onClick" not in page_body and "_blob" not in p
 
 SCRIPT = r"""
 (function(){
-  var input=document.getElementById('q'), clear=document.getElementById('q-clear'), status=document.getElementById('q-status'),
-      count=document.getElementById('q-count'), none=document.getElementById('no-results'), form=document.getElementById('search-form');
-  var groups=[].slice.call(document.querySelectorAll('.shopgrp')), tabs=[].slice.call(document.querySelectorAll('button[data-g]'));
-  var active=groups.length?groups[0].getAttribute('data-g'):'';
-  function paintTabs(searching){tabs.forEach(function(t){var on=!searching&&t.getAttribute('data-g')===active;t.style.background=on?'#111':t.getAttribute('data-tint');t.style.color=on?'#fff':'#111';t.setAttribute('aria-pressed',on?'true':'false');});}
+  var input=document.getElementById('q'), clear=document.getElementById('q-clear'), drop=document.getElementById('q-drop'), form=document.getElementById('search-form');
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function run(){
-    var words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean), searching=words.length>0, seen={}, shown=0;
-    groups.forEach(function(g){
-      var any=false;
-      [].slice.call(g.querySelectorAll('.pcard')).forEach(function(c){
-        var ok;
-        if(!searching){ok=true;}
-        else{var k=c.getAttribute('data-k'),t=c.getAttribute('data-t');ok=words.every(function(w){return k.indexOf(w)!==-1;})&&!seen[t];if(ok){seen[t]=1;shown++;}}
-        c.hidden=!ok; if(ok)any=true;
-      });
-      g.hidden=searching?!any:g.getAttribute('data-g')!==active;
-    });
-    clear.hidden=!searching; status.hidden=!searching; none.hidden=!(searching&&shown===0);
-    count.textContent=shown===1?'1 match.':shown+' matches.';
-    paintTabs(searching);
+    var words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    clear.hidden=!words.length;
+    if(!words.length){drop.hidden=true;drop.innerHTML='';return;}
+    var hits=SEARCH.filter(function(e){return words.every(function(w){return e.k.indexOf(w)!==-1;});});
+    if(!hits.length){drop.innerHTML='<p style="margin:0;padding:16px 18px;font-weight:700">Hmm, nothing matches that yet. Try another word, or check my <a href="https://www.teacherspayteachers.com/store/middle-teacher-syndrome">TPT store</a>.</p>';drop.hidden=false;return;}
+    drop.innerHTML='<p style="margin:0;padding:10px 16px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#555;border-bottom:1px solid #eee">'+hits.length+(hits.length===1?' match':' matches')+'</p>'+hits.map(function(e){
+      var ext=/^https?:/.test(e.u);
+      return '<a class="q-hit" href="'+esc(e.u)+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="display:flex;align-items:center;gap:12px;padding:10px 16px;text-decoration:none;color:#111;border-bottom:1px solid #eee">'+
+        (e.i?'<img src="'+esc(e.i)+'" alt="" loading="lazy" style="width:44px;height:44px;object-fit:cover;border:1.5px solid #111;flex:none">':'<span style="width:44px;height:44px;flex:none;border:1.5px solid #111;background:#FDE0F0"></span>')+
+        '<span style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:15px">'+esc(e.t)+'</strong><span style="font-size:13px;color:#555">'+esc(e.s)+'</span></span></a>';
+    }).join('');
+    drop.hidden=false;
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){active=t.getAttribute('data-g');input.value='';run();});});
   input.addEventListener('input',run);
-  form.addEventListener('submit',function(e){e.preventDefault();run();document.getElementById('shop').scrollIntoView();});
+  input.addEventListener('focus',run);
+  form.addEventListener('submit',function(e){e.preventDefault();var f=drop.querySelector('.q-hit');if(f)f.focus();});
   clear.addEventListener('click',function(){input.value='';run();input.focus();});
-  paintTabs(false);
+  document.addEventListener('click',function(e){if(!form.contains(e.target))drop.hidden=true;});
+  input.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){var f=drop.querySelector('.q-hit');if(f){e.preventDefault();f.focus();}}});
+  drop.addEventListener('keydown',function(e){var a=document.activeElement;if(e.key==='ArrowDown'&&a.nextElementSibling){e.preventDefault();a.nextElementSibling.focus();}if(e.key==='ArrowUp'){e.preventDefault();var p=a.previousElementSibling;(p&&p.classList.contains('q-hit')?p:input).focus();}});
+  var groups=[].slice.call(document.querySelectorAll('.shopgrp')), tabs=[].slice.call(document.querySelectorAll('button[data-g]'));
+  function pick(key){groups.forEach(function(g){g.hidden=g.getAttribute('data-g')!==key;});tabs.forEach(function(t){var on=t.getAttribute('data-g')===key;t.style.background=on?'#111':t.getAttribute('data-tint');t.style.color=on?'#fff':'#111';t.setAttribute('aria-pressed',on?'true':'false');});}
+  tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.getAttribute('data-g'));});});
+  if(groups.length)pick(groups[0].getAttribute('data-g'));
   var btn=document.getElementById('menu-btn'), panel=document.getElementById('menu-panel');
   function setMenu(open){panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');}
   btn.addEventListener('click',function(e){e.stopPropagation();setMenu(panel.hidden);});
   [].slice.call(document.querySelectorAll('.menu-link')).forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)setMenu(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);drop.hidden=true;}});
 })();
 """
 
@@ -169,13 +188,13 @@ page = f"""<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {helmet.strip()}
 <style>
-html{{scroll-behavior:smooth}}[hidden]{{display:none !important}}
+html{{scroll-behavior:smooth}}#q::-webkit-search-cancel-button{{display:none}}.reel-track{{animation-duration:45s}}.rthumb:hover span{{text-decoration:underline}}.q-hit:hover,.q-hit:focus{{background:#FDEAF5;outline:none}}[hidden]{{display:none !important}}
 @media (prefers-reduced-motion: reduce){{html{{scroll-behavior:auto}}}}
 </style>
 </head>
 <body>
 {page_body.strip()}
-<script>{SCRIPT}</script>
+<script>var SEARCH={json.dumps(IDX).replace("</", "<\\/")};{SCRIPT}</script>
 </body>
 </html>
 """
