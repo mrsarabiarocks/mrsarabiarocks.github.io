@@ -234,8 +234,8 @@ TOOLKIT_NAME = "Teacher Toolkit Drive"
 CLAUDE_FEATURE = {
     "eyebrow": "My Claude teacher assistant",
     "headline": "The Teacher Helper Project",
-    "body": "Drop this guide into Claude and it works the way I work. Just name a move, answer a few quick questions, and Claude builds it for YOUR class.",
-    "stats": ["41 ready-to-go moves", "Beginner to advanced, all in one PDF", "Your download link always has the newest version"],
+    "body": "Drop this guide into Claude and it works the way I work. Just name a shortcut, answer a few quick questions, and Claude builds it for YOUR class.",
+    "stats": ["47 ready-to-go shortcuts", "Beginner to advanced, all in one PDF", "Your download link always has the newest version"],
     "img": "free-claude-guide/img/teacher-helper-cover.jpg",
     "url": TC + "claude-guide-the-teacher-helper-project/",
     "free": "/free-claude-guide/",
@@ -296,10 +296,10 @@ CLAUDE_PRODUCTS = [
     dict(
         t="The Teacher Helper Project",
         price="$27 one time",
-        hook="Set it up ONE time, then just say the name of a move.",
+        hook="Set it up ONE time, then just say the name of a shortcut.",
         d="The playbook I drop into Claude so it plans, differentiates, and writes the way I do.",
         bullets=[
-            "47 ready-to-run moves",
+            "47 ready-to-run shortcuts",
             "Backwards Unit, Sub Plans, Three Levels",
             "Tricky Parent Email, Workshop Board, and more",
             "Your download link always has the newest version",
@@ -309,7 +309,7 @@ CLAUDE_PRODUCTS = [
         u=TC + "claude-guide-the-teacher-helper-project/",
         img="claude-teacherhelper",
         reel=(ig("Desvw-WTv6l"), "Watch Claude build my workshop board"),
-        kw="claude guide teacher helper project prompts moves lesson planning differentiation sub plans parent email",
+        kw="claude guide teacher helper project prompts moves shortcuts lesson planning differentiation sub plans parent email",
     ),
 ]
 

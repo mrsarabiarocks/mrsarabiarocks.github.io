@@ -35,7 +35,7 @@ ASK = "\n\nAsk me some questions to make sure I get the best output possible."
 
 # ---------- Demo videos, each paired with the product that teaches it ----------
 DEMOS = [
-    ("Desvw-WTv6l", "Claude builds my workshop boards", "The Workshop Board move", "Get The Teacher Helper Project", "https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/"),
+    ("Desvw-WTv6l", "Claude builds my workshop boards", "The Workshop Board shortcut", "Get The Teacher Helper Project", "https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/"),
     ("DZdWKfXh55X", "Backwards planning my PBL units", "PBL Backwards Planning with Claude", "Get the PBL planning guide", C.TC + "pbl-backwards-planning-with-claude/"),
     ("DYD6ujaTbQF", "Annotation packets for any text", "Annotation Unlocked", "Get Annotation Unlocked", C.TC + "annotation-unlocked/"),
     ("DbBoju3veLA", "A whole year of agenda slides", "Agenda Slides + Bulk Create guide", "Get the slides + guide", C.TC + "180-daily-agenda-slides-canvabulkcreate/"),
@@ -516,7 +516,7 @@ def build_page():
         acts = "".join(link(u, e(bt) + B.ARROW, "btn btn-small") for bt, u in btns) + (B.peek(r) if r else "")
         ways += f'<article class="way card-{tone}"><h4>{e(t)}</h4><p>{e(d)}</p><div class="card-actions">{acts}</div></article>'
     ways_sec = f'''<section class="wrap block" id="ways" aria-labelledby="ways-h">
-  {B.head("Ways I've Used Claude in My Classroom", "The real stuff, from my own 7th and 8th grade ELA and history classes. Tap a video to watch me do it. Every one of these is a move in The Teacher Helper Project.", "ways-h", eyebrow="Straight from my classroom")}
+  {B.head("Ways I've Used Claude in My Classroom", "The real stuff, from my own 7th and 8th grade ELA and history classes. Tap a video to watch me do it. Every one of these is a shortcut in The Teacher Helper Project.", "ways-h", eyebrow="Straight from my classroom")}
   <div class="ways">{ways}</div>
 </section>'''
 
@@ -526,7 +526,7 @@ def build_page():
     teaser_sec = f'''<section class="wrap block" id="try" aria-labelledby="try-h">
   {B.head("Try These Free", "Three of my favorite prompts, on the house. Copy one, paste it into Claude, and swap the [brackets] for your stuff.", "try-h", eyebrow="Copy, paste, done")}
   <div class="pgrid">{teasers}</div>
-  <div class="more-strip"><p><strong>That's 3 of my 41 moves.</strong> The other 38 (workshop boards, study tools, sub plans, rubrics, Projects, Skills, and more) are waiting in The Teacher Helper Project.</p>{link(TEACHER_HELPER_URL, "See what's inside" + B.ARROW, "btn")}</div>
+  <div class="more-strip"><p><strong>That's 3 of my 47 shortcuts.</strong> The other 44 (workshop boards, study tools, sub plans, rubrics, Projects, Skills, and more) are waiting in The Teacher Helper Project.</p>{link(TEACHER_HELPER_URL, "See what's inside" + B.ARROW, "btn")}</div>
 </section>'''
 
     helper_sec = f'''<section class="wrap block" id="teacher-helper" aria-labelledby="helper-h">
@@ -538,9 +538,9 @@ def build_page():
     <div class="helper-copy">
       <p class="eyebrow">My ultimate Claude teacher assistant guide</p>
       <h2 id="helper-h" class="helper-title">The Teacher Helper Project</h2>
-      <p class="helper-lead">Drop it into Claude and it works the way I work. Make a Project, add the guide, and just say <b>"Do the Workshop Board move for The Raven."</b> Claude asks a few questions, then builds it.</p>
+      <p class="helper-lead">Drop it into Claude and it works the way I work. Make a Project, add the guide, and just say <b>"Do the Workshop Board shortcut for The Raven."</b> Claude asks a few questions, then builds it.</p>
       <ul class="helper-list">
-        <li><b>41 ready-to-run moves</b> for planning, differentiation, parent emails, PBL, annotation, and assessments</li>
+        <li><b>47 ready-to-run shortcuts</b> for planning, differentiation, parent emails, PBL, annotation, and assessments</li>
         <li><b>Build It:</b> workshop boards, student study tools, review games, and Canva Bulk Create</li>
         <li><b>Claude Advanced:</b> Projects, Skills, and letting Claude do the work on your computer</li>
         <li><b>Idea to Activity:</b> turn one rough idea into a one-pager, a full mini-unit, even a product you can sell</li>
@@ -554,7 +554,7 @@ def build_page():
 </section>'''
 
     peeks = [
-        ("Level 1", "Claude for Beginners", "Copy-paste moves that get your night back: Backwards Unit, Sub Plans, Three Levels, Tricky Parent Email, Quick Rubric, Exit Tickets, and more."),
+        ("Level 1", "Claude for Beginners", "Copy-paste shortcuts that get your night back: Backwards Unit, Sub Plans, Three Levels, Tricky Parent Email, Quick Rubric, Exit Tickets, and more."),
         ("Level 2", "Build It", "Claude builds things you put on your screen and share with students: Workshop Board, Study Tool, Review Game, Student Hub, Bulk Create Table."),
         ("Level 3", "Claude Advanced", "A Claude that already knows your classroom: Classroom HQ Project, Feedback Partner, PBL Remix Machine Skill, and Monday Week Ahead."),
     ]
@@ -565,7 +565,7 @@ def build_page():
   <div class="showcase">
     <p class="eyebrow" style="color:#B07400">See one I actually built</p>
     <h3>The Outsiders study tool, for my real students</h3>
-    <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. It refuses anything off-topic, and yes, it has a 1960s vibe. The exact prompt is the Study Tool move in The Teacher Helper Project.</p>
+    <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. It refuses anything off-topic, and yes, it has a 1960s vibe. The exact prompt is the Study Tool shortcut in The Teacher Helper Project.</p>
     <div class="btn-row">{B.a(OUTSIDERS, "Open the live tool" + B.ARROW, "btn")}{link(TEACHER_HELPER_URL, "Get the prompt" + B.ARROW, "btn btn-soft")}</div>
   </div>
 </section>'''
@@ -623,7 +623,7 @@ def build_page():
 </article>'''
     prods = [dict(p) for p in C.CLAUDE_PRODUCTS]
     for p in prods:
-        p["bullets"] = [b.replace("47 ready-to-run moves", "Ready-to-run moves for planning, differentiation, and more") for b in p["bullets"]]
+        p["bullets"] = [b.replace("47 ready-to-run shortcuts", "47 ready-to-run shortcuts") for b in p["bullets"]]
     claude_sec = f'''<section class="wrap block claude-shop" id="claude-products" aria-labelledby="cp-h">
   {B.head("My Claude Products", "The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Ready for more?")}
   <div class="claude-grid">{"".join(claude_card(p) for p in prods)}</div>
@@ -634,7 +634,7 @@ def build_page():
                                     ("tiktok", "TikTok", "@middle_teacher_syndrome", "https://www.tiktok.com/@middle_teacher_syndrome"),
                                     ("facebook", "Facebook", "Middle Teacher Syndrome", "https://www.facebook.com/middle_teacher_syndrome")])
     follow = f'''<section class="wrap block" id="follow" aria-labelledby="follow-h">
-  {B.head("This Is Just the Start", "I post new prompts, demos, and classroom moves every week. Scan to follow, then come hang out. That is where all the good stuff lives.", "follow-h")}
+  {B.head("This Is Just the Start", "I post new prompts, demos, and classroom ideas every week. Scan to follow, then come hang out. That is where all the good stuff lives.", "follow-h")}
   <div class="qrrow">{qr}</div>
   <div class="webinar"><div><p class="eyebrow">Webinar handout</p><h3>How to build a novel study with Claude for Education</h3><p>The step-by-step one-pager from the session.</p></div>{B.a("https://docs.google.com/document/d/1_ckXddI9U60CeVE8PTRJhXCbMaMNyUsG/edit?usp=sharing", "Open the one-pager" + B.ARROW, "btn")}</div>
 </section>'''
@@ -654,7 +654,7 @@ def build_page():
 <meta name="description" content="How I use Claude in my middle school classroom: demo videos, free prompts, and The Teacher Helper Project, my Claude teacher assistant guide.">
 <link rel="canonical" href="https://mrsarabiarocks.com/free-claude-guide/">
 <meta property="og:title" content="Free Claude Guide for Teachers">
-<meta property="og:description" content="The exact Claude prompts and moves I use in my middle school classroom. Copy, paste, done.">
+<meta property="og:description" content="The exact Claude prompts and shortcuts I use in my middle school classroom. Copy, paste, done.">
 <meta property="og:image" content="https://mrsarabiarocks.com/logo.webp">
 <meta property="og:url" content="https://mrsarabiarocks.com/free-claude-guide/">
 <link rel="icon" href="../favicon.png">
@@ -683,7 +683,7 @@ def build_page():
     <div class="hero-copy">
       <h1><span>Claude for</span> <span>Teachers</span></h1>
       <p class="tagline">By Mrs. Arabia</p>
-      <p class="bio">Turn Claude into YOUR teacher assistant. 41 ready-to-run moves that plan, differentiate, and build things for your real class, tested in my own classroom first.</p>
+      <p class="bio">Turn Claude into YOUR teacher assistant. 47 ready-to-run shortcuts that plan, differentiate, and build things for your real class, tested in my own classroom first.</p>
       <div class="hero-btns"><a class="btn hero-helper" href="#try">Start with the free stuff{B.ARROW}</a><a class="hero-watch" href="#claude-products">See my Claude products</a></div>
       <nav class="socials" aria-label="Follow me">{B.socials("social-hero")}</nav>
     </div>
@@ -703,7 +703,7 @@ def build_page():
 </main>
 <div class="buybar" id="buybar" hidden>
   <img src="img/teacher-helper-cover.jpg" alt="" width="40" height="52">
-  <p><b>The Teacher Helper Project</b><span>41 Claude moves for teachers</span></p>
+  <p><b>The Teacher Helper Project</b><span>47 Claude shortcuts for teachers</span></p>
   {link(TEACHER_HELPER_URL, "Get it" + B.ARROW, "btn btn-small")}
 </div>
 
