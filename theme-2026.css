@@ -106,3 +106,12 @@
 /* media kit: square corners everywhere except play buttons */
 .t26-kit *:not(.play):not(.play *){border-radius:0 !important}
 .t26-kit .contact h2{color:#fff}
+
+/* moving classroom video behind the top of each page */
+.t26-guide .hero, .t26-kit .hero-banner{position:relative;overflow:hidden;background:#FDE0F0}
+.t26-bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.t26-bgshade{position:absolute;inset:0;background:rgba(253,224,240,.84);z-index:0}
+.t26-guide .hero-inner, .t26-kit .hb-inner{position:relative;z-index:1}
+.t26-kit .hb-photo{z-index:1}
+@media (prefers-reduced-motion: reduce){.t26-bgvid{display:none}}
+@media (min-width:900px){.t26-kit .hb-text{max-width:44%}}

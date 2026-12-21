@@ -45,6 +45,9 @@ for rel, (cls, subs) in PAGES.items():
     s = s.replace("</head>", f'<!--t26-->{FONTS}<link rel="stylesheet" href="/theme-2026.css"><!--/t26-->\n</head>', 1)
     s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "<!--t26-->" + header(subs) + "<!--/t26-->", s, count=1)
     s = s.replace("../logo-orange.webp", "../logo.webp")
+    vid = '<!--t26--><video class="t26-bgvid" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" src="/img/hero-loop.mp4"></video><div class="t26-bgshade" aria-hidden="true"></div><!--/t26-->'
+    s, n = re.subn(r'(<header class="(?:hero guide-hero|hero-banner)"[^>]*>)', lambda m: m.group(1) + vid, s, count=1)
+    assert n == 1, rel
     s = s.replace("</body>", f"<!--t26-->{SCRIPT}<!--/t26-->\n</body>", 1)
     assert "\u2014" not in s.split("<!--t26-->", 1)[1].split("<!--/t26-->")[0]
     f.write_text(s)
