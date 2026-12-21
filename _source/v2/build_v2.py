@@ -34,6 +34,7 @@ V["tabs"] = [dict(name=g["name"], key=g["key"], bg="#111" if i == 0 else g["tint
 V["menuOpen"] = False
 V["q"] = ""
 V["reelLoop"] = V["claudeReels"] + V["claudeReels"]
+V["monthLoop"] = V["month"] + V["month"]
 
 # search index for the dropdown: every product, section and video, one entry per title
 def low(*a): return " ".join(x for x in a if x).lower()

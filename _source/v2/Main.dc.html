@@ -27,7 +27,7 @@ a{color:#111}a:hover{color:#555}
 .hscroll::-webkit-scrollbar{height:10px}.hscroll::-webkit-scrollbar-thumb{background:#111}
 .reel{background:#fff}
 @keyframes marq{to{transform:translateX(-50%)}}
-.marq-track{animation:marq 110s linear infinite}.marq:hover .marq-track{animation-play-state:paused}
+.marq-track{animation:marq 110s linear infinite}.bleed{width:100vw;margin-left:calc(50% - 50vw)}.marq{scrollbar-width:none}.marq::-webkit-scrollbar{display:none}.month-track{animation-duration:70s}.marq:hover .marq-track{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){.marq-track{animation:none}}.reel:hover{background:#FDEAF5}
 @media (max-width:760px){.hdr-soc{display:none !important}.hdr-tag{display:none !important}.hero-grid{grid-template-columns:minmax(0,1fr) !important}.two{grid-template-columns:minmax(0,1fr) !important}.three{grid-template-columns:minmax(0,1fr) !important}.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.navlinks{display:none !important}.five{display:flex !important;overflow-x:auto;padding-bottom:10px}.five>a{flex:0 0 130px}}
 .btn,.soc,.chip,.pcard,.card,.rthumb>div,a[data-pop],button[data-g]{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
@@ -156,8 +156,8 @@ a{color:#111}a:hover{color:#555}
 </sc-for>
 </div>
 <p style="margin: 30px 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #FFD3EC">Watch Claude in my classroom</p>
-<div class="marq" style="position: relative; overflow-x: auto; padding: 4px 0 14px">
-<div class="marq-track reel-track" style="display: flex; gap: 18px; width: max-content; padding: 0 4px">
+<div class="marq bleed" style="position: relative; overflow-x: auto; padding: 4px 0 14px">
+<div class="marq-track reel-track" style="display: flex; gap: 18px; width: max-content; padding: 0 9px">
 <sc-for list="{{reelLoop}}" as="r" hint-placeholder-count="12">
 <a class="rthumb" href="{{r.u}}" target="_blank" rel="noopener" style="flex: 0 0 168px; width: 168px; text-decoration: none; color: #fff; display: flex; flex-direction: column; gap: 8px">
 <div style="position: relative; aspect-ratio: 9 / 16; border: 2.5px solid #fff; box-shadow: 5px 5px 0 var(--pop); overflow: hidden; background: #111">
@@ -181,15 +181,16 @@ a{color:#111}a:hover{color:#555}
 <section id="month" class="wrap" style="position: relative">
 <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px"><h2 class="blk" style="font-size: 34px">What I&#39;m teaching in January</h2><span class="scr" style="font-size: 40px; color: #A3125F">Black Excellence Month</span></div>
 <p style="margin: -8px 0 20px; font-size: 16px; color: #333">One month in February isn&#39;t enough, so we start in January.</p>
-<div class="hscroll" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 16px">
-<sc-for list="{{month}}" as="m" hint-placeholder-count="4">
-<a href="{{m.u}}" class="card" style="text-decoration: none; color: #111; flex: 0 0 240px; scroll-snap-align: start; box-shadow: 4px 4px 0 #111">
+<div class="marq bleed" style="position: relative; overflow-x: auto; padding: 4px 0 16px">
+<div class="marq-track month-track" style="display: flex; gap: 16px; width: max-content; padding: 0 8px">
+<sc-for list="{{monthLoop}}" as="m" hint-placeholder-count="4">
+<a href="{{m.u}}" class="card" style="text-decoration: none; color: #111; flex: 0 0 240px; box-shadow: 4px 4px 0 #111">
 <div style="aspect-ratio: 4 / 3; background: {{m.tint}}; border-bottom: 2px solid #111; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img src="{{m.img}}" alt="" style="max-width: 100%; max-height: 100%"></div>
 <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px; line-height: 1.25">{{m.t}}</strong><span style="font-size: 13px; color: #555">{{m.d}}</span></div>
 </a>
 </sc-for>
 </div>
-<p style="margin: 6px 0 0; font-size: 14px; font-weight: 700; color: #333">Scroll for more &#8594;</p>
+</div>
 <a class="btn ghost" href="#shop" style="margin-top: 14px">Shop all units</a>
 </section>
 </div>
@@ -358,6 +359,7 @@ class Component extends DCLogic {
         { t: 'My Daily Board in action', v: 'NEW', u: ig('DhA2StUxIbU'), img: 'img/reels/DhA2StUxIbU.jpg' }
       ],
       reelLoop: [],
+      monthLoop: [],
       pblReels: [
         { t: 'First week: multiple intelligences', v: '26.9K', u: ig('DcXX03jzBnl'), img: 'img/reels/DcXX03jzBnl.jpg' },
         { t: 'Internment Voices project', v: '6.8K', u: ig('DdXyietTD6S'), img: 'img/reels/DdXyietTD6S.jpg' },
