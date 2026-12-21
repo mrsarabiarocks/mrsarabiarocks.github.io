@@ -181,16 +181,17 @@ a{color:#111}a:hover{color:#555}
 <section id="month" class="wrap" style="position: relative">
 <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px"><h2 class="blk" style="font-size: 34px">What I&#39;m teaching in January</h2><span class="scr" style="font-size: 40px; color: #A3125F">Black Excellence Month</span></div>
 <p style="margin: -8px 0 20px; font-size: 16px; color: #333">One month in February isn&#39;t enough, so we start in January.</p>
-<div class="marq bleed" style="position: relative; overflow-x: auto; padding: 4px 0 16px">
-<div class="marq-track month-track" style="display: flex; gap: 16px; width: max-content; padding: 0 8px">
-<sc-for list="{{monthLoop}}" as="m" hint-placeholder-count="4">
-<a href="{{m.u}}" class="card" style="text-decoration: none; color: #111; flex: 0 0 240px; box-shadow: 4px 4px 0 #111">
+<div class="hscroll bleed" style="position: relative; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px)); padding: 4px 0 16px">
+<div style="display: flex; gap: 16px; width: max-content; padding: 0 max(24px, calc((100vw - 1200px) / 2 + 24px))">
+<sc-for list="{{month}}" as="m" hint-placeholder-count="4">
+<a href="{{m.u}}" class="card" style="text-decoration: none; color: #111; flex: 0 0 240px; scroll-snap-align: start; box-shadow: 4px 4px 0 #111">
 <div style="aspect-ratio: 4 / 3; background: {{m.tint}}; border-bottom: 2px solid #111; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img src="{{m.img}}" alt="" style="max-width: 100%; max-height: 100%"></div>
 <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px; line-height: 1.25">{{m.t}}</strong><span style="font-size: 13px; color: #555">{{m.d}}</span></div>
 </a>
 </sc-for>
 </div>
 </div>
+<p style="margin: 4px 0 0; font-size: 14px; font-weight: 700; color: #333">Swipe or scroll sideways to see them all &#8594;</p>
 <a class="btn ghost" href="#shop" style="margin-top: 14px">Shop all units</a>
 </section>
 </div>
