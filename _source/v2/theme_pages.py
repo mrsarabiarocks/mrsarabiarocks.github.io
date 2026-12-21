@@ -17,8 +17,8 @@ assert len(SOC) == 4, SOC
 MAIN = [("Home", "/"), ("PBL Drive + Best Sellers", "/#favorites"), ("My Claude Stuff", "/#new"), ("Free Claude Guide", "/free-claude-guide/"),
         ("January: Black Excellence Month", "/#month"), ("Shop the Classroom", "/#shop"), ("Reviews", "/#reviews"), ("Brands: work with me", "/mediakit/")]
 PAGES = {
-    "free-claude-guide/index.html": ("t26-guide", [("The Teacher Helper Project", "#teacher-helper"), ("Watch it, then get it", "#watch"), ("More Claude guides", "#shop-claude"),
-                                                  ("Try these free", "#try"), ("What's inside", "#inside"), ("Follow me", "#follow")]),
+    "free-claude-guide/index.html": ("t26-guide", [("Try these free", "#try"), ("Free Claude stuff + videos", "#free-stuff"), ("Watch it, then get it", "#watch"),
+                                                  ("My Claude products", "#claude-products"), ("The Teacher Helper Project", "#teacher-helper"), ("More Claude guides", "#shop-claude"), ("Follow me", "#follow")]),
     "mediakit/index.html": ("t26-kit", [("About me", "#about"), ("Brands I've worked with", "#brands"), ("My videos", "#videos"), ("What I offer", "#services"), ("Work with me", "#contact")]),
 }
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Pacifico&family=Inter:wght@400;600;800&display=swap">'

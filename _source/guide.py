@@ -586,8 +586,47 @@ def build_page():
     guides_sec = f'''<section class="wrap block" id="guides" aria-labelledby="guides-h">
   {B.head("Want It ALL?", "Already built, already pretty, ready for your classroom.", "guides-h", bts_cta, eyebrow="More done-for-you guides")}
   <div class="grid">{guides}</div>
-  <h3 class="group-title" style="margin-top:40px">Start free</h3>
+</section>'''
+
+    # ---- free stuff, near the top ----
+    vids = [("DZdWKfXh55X", "Backwards planning with Claude", "10.5K views"), ("DazQIb2zTvd", "Claude adds photos to my Canva", "8.2K views"),
+            ("DV36MQkk3RD", "Claude builds my content plan", "6.3K views"), ("DbvxI8TT2KU", "My annotation packet skill", "6K views"),
+            ("Dc6Y1Uvz0KY", "History posters with Claude", "5.8K views"), ("DWANJH3AH3l", "End of year planning with Claude", "5.1K views")]
+    vid_row = "".join(f'<a class="gv" href="{ig(c)}" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/{c}.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true">{B.PLAY}</span><span class="gv-views">{e(v)}</span></span><span class="gv-t">{e(t)}</span></a>' for c, t, v in vids)
+    free_sec = f'''<section class="wrap block" id="free-stuff" aria-labelledby="free-h">
+  {B.head("Free Claude Stuff", "Watch how I use Claude in my real classroom, then grab my free guides. No email, no catch.", "free-h", eyebrow="Start here, it's free")}
+  <div class="gv-row">{vid_row}</div>
+  <div class="hl-row" style="margin-top:22px">{hl}</div>
+  <h3 class="group-title" style="margin-top:40px">Free guides</h3>
   <div class="grid" style="margin-top:18px">{frees}</div>
+</section>'''
+
+    # ---- my 3 Claude products, near the bottom ----
+    def claude_card(p):
+        bl = "".join(f"<li>{e(x)}</li>" for x in p["bullets"])
+        extra = B.peek(p["reel"][0], p["reel"][1]) if p.get("reel") else ""
+        if p.get("extra"):
+            extra += B.a(p["extra"][0], f'<span>{e(p["extra"][1])}</span>{B.ARROW}', "free-link")
+        return f'''<article class="card claude-card">
+  {B.a(p["u"], f'<img src="../covers/{p["img"]}.webp" alt="{e(p["t"])}" loading="lazy">', "claude-img")}
+  <div class="card-body">
+    <h4>{e(p["t"])}</h4>
+    <p class="claude-price">{e(p["price"])}</p>
+    <p class="claude-hook">{e(p["hook"])}</p>
+    <p>{e(p["d"])}</p>
+    <ul class="claude-list">{bl}</ul>
+    <p class="claude-note">{e(p["note"])}</p>
+    {B.a(p["u"], "Get it" + B.ARROW, "btn")}
+    <p class="claude-addon">{e(p["addon"])}</p>
+    {extra}
+  </div>
+</article>'''
+    prods = [dict(p) for p in C.CLAUDE_PRODUCTS]
+    for p in prods:
+        p["bullets"] = [b.replace("47 ready-to-run moves", "Ready-to-run moves for planning, differentiation, and more") for b in p["bullets"]]
+    claude_sec = f'''<section class="wrap block claude-shop" id="claude-products" aria-labelledby="cp-h">
+  {B.head("My Claude Products", "The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Ready for more?")}
+  <div class="claude-grid">{"".join(claude_card(p) for p in prods)}</div>
 </section>'''
 
     qr = "".join(f'<a class="qrcard" href="{e(u)}" target="_blank" rel="noopener"><span class="qr-scan">Scan to follow</span><img src="img/qr-{k}.png" alt="{e(n)} QR code" loading="lazy"><b>{e(n)}</b><small>{e(h)}</small></a>'
@@ -645,18 +684,20 @@ def build_page():
       <h1><span>Claude for</span> <span>Teachers</span></h1>
       <p class="tagline">By Mrs. Arabia</p>
       <p class="bio">Turn Claude into YOUR teacher assistant. 41 ready-to-run moves that plan, differentiate, and build things for your real class, tested in my own classroom first.</p>
-      <div class="hero-btns">{link(TEACHER_HELPER_URL, "Get The Teacher Helper Project" + B.ARROW, "btn hero-helper")}<a class="hero-watch" href="#watch">Watch the demos first</a></div>
+      <div class="hero-btns"><a class="btn hero-helper" href="#try">Start with the free stuff{B.ARROW}</a><a class="hero-watch" href="#claude-products">See my Claude products</a></div>
       <nav class="socials" aria-label="Follow me">{B.socials("social-hero")}</nav>
     </div>
   </div>
 </header>
 
 <main>
-{helper_sec}
-{videos}
-{shelf_sec}
 {teaser_sec}
+{free_sec}
+{videos}
+{claude_sec}
+{helper_sec}
 {peek_sec}
+{shelf_sec}
 {guides_sec}
 {follow}
 </main>

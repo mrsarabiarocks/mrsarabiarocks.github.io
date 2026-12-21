@@ -560,6 +560,125 @@ a.review-prod { text-decoration: underline; text-underline-offset: 3px; }
   .best-copy .free-link { justify-self: center; }
 }
 
+/* ---------- Dec 2026: Claude for Teachers section ---------- */
+.claude-shop { scroll-margin-top: 70px; }
+.claude-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.claude-card:nth-child(1) { --card-tint: var(--tint-sun); }
+.claude-card:nth-child(2) { --card-tint: var(--tint-blue); }
+.claude-card:nth-child(3) { --card-tint: var(--tint-pink); }
+.claude-img { display: grid; place-items: center; height: 320px; padding: 16px; overflow: hidden; background: var(--card-tint); border-bottom: 3px solid var(--line); }
+.claude-img img { max-width: 100%; max-height: 288px; width: auto; height: auto; object-fit: contain; border-radius: 10px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.claude-card .card-body { gap: 10px; }
+.claude-card h4 { font-size: 1.6rem; }
+.claude-card p { flex: none; }
+.claude-price { font-family: var(--f-display); font-size: 1.15rem; color: var(--text) !important; display: inline-block; justify-self: start; background: var(--card-tint); border: 2.5px solid var(--line); border-radius: 999px; padding: 3px 12px; width: fit-content; }
+.claude-hook { font-weight: 900; color: var(--text) !important; font-size: 1.02rem !important; }
+.claude-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; align-content: start; font-weight: 700; font-size: .95rem; flex: 1; }
+.claude-note { font-size: .9rem !important; font-style: italic; }
+.claude-card .btn { justify-self: start; width: fit-content; margin-top: 4px; }
+.claude-addon { font-size: .88rem !important; font-weight: 800; color: var(--text) !important; }
+.claude-card .peek, .claude-card .free-link { font-size: .92rem; }
+.claude-foot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; margin-top: 6px; }
+.claude-how, .claude-free { display: grid; gap: 10px; align-content: start; border: 3px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow); }
+.claude-how { background: var(--card); }
+.claude-free { background: var(--tint-violet); }
+.claude-how h3, .claude-free h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+.claude-how ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-weight: 700; }
+.claude-free .btn { justify-self: start; }
+@media (max-width: 960px) {
+  .claude-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+  .claude-img { height: 280px; }
+  .claude-img img { max-height: 248px; }
+  .claude-foot { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Dec 2026: compact layout, more per screen ---------- */
+.hero { padding-block: 26px 34px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem) !important; }
+.logo { width: clamp(130px, 16vw, 180px) !important; height: auto; }
+.block { margin-top: 48px; gap: 18px; }
+.section-title { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+.block-sub { font-size: .98rem; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
+.duo .best { margin: 0 !important; }
+.duo .best-box { grid-template-columns: 150px minmax(0, 1fr) !important; gap: 18px; padding: 20px !important; height: 100%; align-items: start; text-align: left; justify-items: stretch; }
+.duo .feature-toolkit .best-side { order: 0; }
+.duo .best-cover { transform: none !important; }
+.duo .best-cover img { width: 100%; height: auto; }
+.duo .best-copy { gap: 9px; justify-items: start; }
+.duo .best-title { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.duo .best-copy > p:not(.eyebrow) { font-size: .95rem; }
+.duo .best-list { margin: 0; padding-left: 18px; font-size: .9rem; display: grid; gap: 2px; }
+.duo .btn-huge { font-size: 1rem; padding: 10px 18px; }
+.duo .inside-row { display: grid; gap: 6px; font-size: .82rem; margin-top: 8px; }
+.duo .eyebrow { font-size: .72rem; }
+.claude-grid { gap: 18px; }
+.claude-img { height: 200px; padding: 12px; }
+.claude-img img { max-height: 176px; }
+.claude-card .card-body { gap: 7px; padding: 14px 16px 16px; }
+.claude-card h4 { font-size: 1.35rem; }
+.claude-hook { font-size: .95rem !important; }
+.claude-card p { font-size: .9rem; }
+.claude-list { font-size: .86rem; gap: 2px; }
+.claude-note, .claude-addon { font-size: .82rem !important; }
+.claude-foot { gap: 18px; }
+.claude-how, .claude-free { padding: 16px 20px; gap: 8px; }
+.claude-how h3, .claude-free h3 { font-size: 1.25rem; }
+.claude-how ul { font-size: .9rem; gap: 3px; }
+.claude-vids { display: grid; gap: 10px; }
+.claude-vids h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; text-align: center; }
+.cvid-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cvid { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-decoration: none; color: var(--text); background: var(--card); border: 2.5px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow-sm); }
+.cvid .peek-play { grid-row: span 2; }
+.cvid-t { font-weight: 900; font-size: .88rem; line-height: 1.2; }
+.cvid-s { font-size: .78rem; font-weight: 800; color: var(--muted); text-decoration: underline; }
+.popular { margin-top: 48px; }
+.pop-reels .reel { min-height: 150px !important; padding: 16px !important; }
+.pop-reels .reel-play { width: 54px; height: 54px; }
+.pop-reels .reel-play svg { width: 26px; height: 26px; }
+.pop-reels .reel-title { font-size: 1.2rem; }
+.pop-reels .spot-reel { width: min(100%, 300px); }
+.fan { margin-top: 40px; }
+.fan-box { grid-template-columns: 130px minmax(0, 1fr); padding: 18px 24px; gap: 22px; }
+.fan-copy h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.reviews-wrap { margin-top: 48px; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.cover { aspect-ratio: 16 / 11; padding: 8px; }
+.card-body { padding: 12px 14px 14px; gap: 6px; }
+.card h4 { font-size: 1.08rem; }
+.card p { font-size: .88rem; }
+@media (max-width: 860px) {
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .cvid-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .duo .best-box { grid-template-columns: 110px minmax(0, 1fr) !important; padding: 16px !important; }
+  .duo .best-copy > p:not(.eyebrow) { display: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card .card-actions .peek span:last-child { font-size: .78rem; }
+  .cvid-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cvid { padding: 8px 10px; column-gap: 8px; }
+  .cvid .peek-play { width: 26px; height: 26px; }
+  .claude-grid { max-width: none; }
+  .claude-img { height: 180px; }
+  .claude-img img { max-height: 156px; }
+  .fan-box { grid-template-columns: 100px minmax(0, 1fr); text-align: left; justify-items: start; }
+  .fan-cover { width: 100px; }
+}
+@media (max-width: 760px) {
+  .claude-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 16px 16px; margin-inline: -16px; max-width: none; -webkit-overflow-scrolling: touch; }
+  .claude-card { flex: 0 0 84%; scroll-snap-align: center; }
+  .claude-shop .block-sub::after { content: " Swipe to see all three."; }
+}
+
+.week-reels { display: grid; gap: 5px; width: 100%; border-top: 2px dashed var(--line); padding-top: 10px; margin-top: 2px; }
+.week-h { font-family: var(--f-spaced); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; color: var(--violet); }
+.week-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: .86rem; line-height: 1.25; }
+.week-link .peek-play { width: 24px; height: 24px; flex: none; }
+.week-link .peek-play svg { width: 13px; height: 13px; }
+.week-link b { font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.week-link i { font-style: normal; color: var(--muted); font-size: .8rem; white-space: nowrap; }
+
 /* ---------- Sales layout (Nov 2026) ---------- */
 .hero-btns { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
 .hero-watch { color: #FFFFFF; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
@@ -743,12 +862,9 @@ body.no-scroll { overflow: hidden; }
 .peek-card p { color: var(--muted); font-weight: 700; }
 
 </style>
-
-
-
 <!--t26--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Pacifico&family=Inter:wght@400;600;800&display=swap"><link rel="stylesheet" href="/theme-2026.css"><!--/t26-->
 </head>
-<body><!--t26--><header class="t26-hdr"><div class="t26-wrap"><a class="t26-name" href="/"><span class="t26-scr">Michaela</span><span class="t26-tag">The Balanced Teach</span></a><div class="t26-right"><div class="t26-soc"><a href="https://www.instagram.com/middle_teacher_syndrome/" aria-label="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@middle_teacher_syndrome" aria-label="TikTok" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M13.2 3h3c.3 2.2 1.7 3.6 3.8 3.9v3c-1.5 0-2.8-.4-3.9-1.1v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/michaela-arabia-a662818b" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="currentColor"/><rect x="6.3" y="10" width="2.6" height="7.6" fill="#fff"/><circle cx="7.6" cy="7.2" r="1.6" fill="#fff"/><path d="M10.9 10h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3 1.2 3 3.5v4.3h-2.6v-3.9c0-1.1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.8v3.8h-2.6z" fill="#fff"/></svg></a><a href="https://www.pinterest.com/Middle_Teacher_Syndrome" aria-label="Pinterest" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12.4 5.6c-3.7 0-5.6 2.6-5.6 4.8 0 1.3.5 2.5 1.6 2.9.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.4-.3-.4-.5-.9-.5-1.5 0-2 1.5-3.7 3.8-3.7 2.1 0 3.2 1.3 3.2 3 0 2.2-1 4.1-2.5 4.1-.8 0-1.4-.7-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.2.9-.1 2.1 0 2.8h.6c.4-.6 1.1-1.9 1.3-2.7l.5-1.9c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.9-4.3z" fill="#fff"/></svg></a></div><button type="button" class="t26-menu-btn" id="t26-btn" aria-expanded="false" aria-controls="t26-panel">Menu &#9662;</button></div></div><nav class="t26-panel" id="t26-panel" hidden aria-label="All sections"><a class="main" href="/">Home</a><a class="main" href="/#favorites">PBL Drive + Best Sellers</a><a class="main" href="/#new">My Claude Stuff</a><a class="main" href="/free-claude-guide/">Free Claude Guide</a><a class="main" href="/#month">January: Black Excellence Month</a><a class="main" href="/#shop">Shop the Classroom</a><a class="main" href="/#reviews">Reviews</a><a class="main" href="/mediakit/">Brands: work with me</a><a href="#teacher-helper">On this page: The Teacher Helper Project</a><a href="#watch">On this page: Watch it, then get it</a><a href="#shop-claude">On this page: More Claude guides</a><a href="#try">On this page: Try these free</a><a href="#inside">On this page: What's inside</a><a href="#follow">On this page: Follow me</a></nav></header><!--/t26-->
+<body><!--t26--><header class="t26-hdr"><div class="t26-wrap"><a class="t26-name" href="/"><span class="t26-scr">Michaela</span><span class="t26-tag">The Balanced Teach</span></a><div class="t26-right"><div class="t26-soc"><a href="https://www.instagram.com/middle_teacher_syndrome/" aria-label="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@middle_teacher_syndrome" aria-label="TikTok" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M13.2 3h3c.3 2.2 1.7 3.6 3.8 3.9v3c-1.5 0-2.8-.4-3.9-1.1v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/michaela-arabia-a662818b" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="currentColor"/><rect x="6.3" y="10" width="2.6" height="7.6" fill="#fff"/><circle cx="7.6" cy="7.2" r="1.6" fill="#fff"/><path d="M10.9 10h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3 1.2 3 3.5v4.3h-2.6v-3.9c0-1.1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.8v3.8h-2.6z" fill="#fff"/></svg></a><a href="https://www.pinterest.com/Middle_Teacher_Syndrome" aria-label="Pinterest" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12.4 5.6c-3.7 0-5.6 2.6-5.6 4.8 0 1.3.5 2.5 1.6 2.9.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.4-.3-.4-.5-.9-.5-1.5 0-2 1.5-3.7 3.8-3.7 2.1 0 3.2 1.3 3.2 3 0 2.2-1 4.1-2.5 4.1-.8 0-1.4-.7-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.2.9-.1 2.1 0 2.8h.6c.4-.6 1.1-1.9 1.3-2.7l.5-1.9c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.9-4.3z" fill="#fff"/></svg></a></div><button type="button" class="t26-menu-btn" id="t26-btn" aria-expanded="false" aria-controls="t26-panel">Menu &#9662;</button></div></div><nav class="t26-panel" id="t26-panel" hidden aria-label="All sections"><a class="main" href="/">Home</a><a class="main" href="/#favorites">PBL Drive + Best Sellers</a><a class="main" href="/#new">My Claude Stuff</a><a class="main" href="/free-claude-guide/">Free Claude Guide</a><a class="main" href="/#month">January: Black Excellence Month</a><a class="main" href="/#shop">Shop the Classroom</a><a class="main" href="/#reviews">Reviews</a><a class="main" href="/mediakit/">Brands: work with me</a><a href="#try">On this page: Try these free</a><a href="#free-stuff">On this page: Free Claude stuff + videos</a><a href="#watch">On this page: Watch it, then get it</a><a href="#claude-products">On this page: My Claude products</a><a href="#teacher-helper">On this page: The Teacher Helper Project</a><a href="#shop-claude">On this page: More Claude guides</a><a href="#follow">On this page: Follow me</a></nav></header><!--/t26-->
 <nav class="topnav" aria-label="Site sections">
   <div class="wrap topnav-inner">
     <a class="topnav-name home-link" href="/" title="Back to my home page"><span class="home-arrow" aria-hidden="true">&larr;</span>Michaela Arabia<span class="home-tag">Home</span></a>
@@ -767,72 +883,13 @@ body.no-scroll { overflow: hidden; }
       <h1><span>Claude for</span> <span>Teachers</span></h1>
       <p class="tagline">By Mrs. Arabia</p>
       <p class="bio">Turn Claude into YOUR teacher assistant. 41 ready-to-run moves that plan, differentiate, and build things for your real class, tested in my own classroom first.</p>
-      <div class="hero-btns"><a class="btn hero-helper" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get The Teacher Helper Project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="hero-watch" href="#watch">Watch the demos first</a></div>
+      <div class="hero-btns"><a class="btn hero-helper" href="#try">Start with the free stuff<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="hero-watch" href="#claude-products">See my Claude products</a></div>
       <nav class="socials" aria-label="Follow me"><a class="social social-hero" href="https://www.instagram.com/middle_teacher_syndrome/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a><a class="social social-hero" href="https://www.tiktok.com/@middle_teacher_syndrome" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 3h3c.3 2.2 1.7 3.6 3.8 3.9v3c-1.5 0-2.8-.4-3.9-1.1v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></svg><span>TikTok</span></a><a class="social social-hero" href="https://www.linkedin.com/in/michaela-arabia-a662818b" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="currentColor"/><rect x="6.3" y="10" width="2.6" height="7.6" fill="var(--icon-cut)"/><circle cx="7.6" cy="7.2" r="1.6" fill="var(--icon-cut)"/><path d="M10.9 10h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2 0 3 1.2 3 3.5v4.3h-2.6v-3.9c0-1.1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.8v3.8h-2.6z" fill="var(--icon-cut)"/></svg><span>LinkedIn</span></a><a class="social social-hero" href="https://www.pinterest.com/Middle_Teacher_Syndrome" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M12.4 5.6c-3.7 0-5.6 2.6-5.6 4.8 0 1.3.5 2.5 1.6 2.9.2.1.3 0 .4-.2l.2-.6c0-.2 0-.3-.1-.4-.3-.4-.5-.9-.5-1.5 0-2 1.5-3.7 3.8-3.7 2.1 0 3.2 1.3 3.2 3 0 2.2-1 4.1-2.5 4.1-.8 0-1.4-.7-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.8 0-1.4.8-1.4 1.9 0 .7.2 1.2.2 1.2l-1 4.1c-.2.9-.1 2.1 0 2.8h.6c.4-.6 1.1-1.9 1.3-2.7l.5-1.9c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.9-4.3z" fill="var(--icon-cut)"/></svg><span>Pinterest</span></a></nav>
     </div>
   </div>
 </header>
 
 <main>
-<section class="wrap block" id="teacher-helper" aria-labelledby="helper-h">
-  <div class="helper">
-    <div class="helper-covers">
-      <img class="helper-cover" src="img/teacher-helper-cover.jpg" alt="The Teacher Helper Project cover" loading="lazy">
-      <img class="helper-page" src="img/teacher-helper-page.jpg" alt="How The Teacher Helper Project works page" loading="lazy">
-    </div>
-    <div class="helper-copy">
-      <p class="eyebrow">My ultimate Claude teacher assistant guide</p>
-      <h2 id="helper-h" class="helper-title">The Teacher Helper Project</h2>
-      <p class="helper-lead">Drop it into Claude and it works the way I work. Make a Project, add the guide, and just say <b>"Do the Workshop Board move for The Raven."</b> Claude asks a few questions, then builds it.</p>
-      <ul class="helper-list">
-        <li><b>41 ready-to-run moves</b> for planning, differentiation, parent emails, PBL, annotation, and assessments</li>
-        <li><b>Build It:</b> workshop boards, student study tools, review games, and Canva Bulk Create</li>
-        <li><b>Claude Advanced:</b> Projects, Skills, and letting Claude do the work on your computer</li>
-        <li><b>Idea to Activity:</b> turn one rough idea into a one-pager, a full mini-unit, even a product you can sell</li>
-        <li><b>Real screenshots</b> from my classroom, plus links to every demo video</li>
-        <li><b>Always up to date:</b> one link that always has the newest version</li>
-      </ul>
-      <div class="btn-row"><a class="btn btn-big helper-btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get The Teacher Helper Project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      <p class="helper-small">A PDF for your personal classroom use. Works with Claude, including the free account for verified K-12 teachers (<a href="https://claude.com/solutions/teachers" target="_blank" rel="noopener">check the teacher offer</a>).</p>
-    </div>
-  </div>
-</section>
-<section class="wrap block" id="watch" aria-labelledby="watch-h">
-  <div class="block-head"><p class="eyebrow">Claude demos</p><h2 id="watch-h" class="section-title">Watch It, Then Get It</h2><p class="block-sub">Tap play to watch a quick demo from my classroom, then grab the guide that teaches you to do it.</p></div>
-  <div class="demos"><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/Desvw-WTv6l/" target="_blank" rel="noopener" aria-label="Watch: Claude builds my workshop boards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude builds my workshop boards</h4><p>Learn it in: <b>The Workshop Board move</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get The Teacher Helper Project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener" aria-label="Watch: Backwards planning my PBL units"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Backwards planning my PBL units</h4><p>Learn it in: <b>PBL Backwards Planning with Claude</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/pbl-backwards-planning-with-claude/" target="_blank" rel="noopener">Get the PBL planning guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DYD6ujaTbQF/" target="_blank" rel="noopener" aria-label="Watch: Annotation packets for any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Annotation packets for any text</h4><p>Learn it in: <b>Annotation Unlocked</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/annotation-unlocked/" target="_blank" rel="noopener">Get Annotation Unlocked<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DbBoju3veLA/" target="_blank" rel="noopener" aria-label="Watch: A whole year of agenda slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>A whole year of agenda slides</h4><p>Learn it in: <b>Agenda Slides + Bulk Create guide</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/180-daily-agenda-slides-canvabulkcreate/" target="_blank" rel="noopener">Get the slides + guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DazQIb2zTvd/" target="_blank" rel="noopener" aria-label="Watch: Claude builds my Canva for me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude builds my Canva for me</h4><p>Learn it in: <b>Hot Takes: AI and Canva Magic</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/guide-bulk-creation-for-teachers/" target="_blank" rel="noopener">Get the Canva guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/Dd-vBqSTP80/" target="_blank" rel="noopener" aria-label="Watch: Claude runs my teacher business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude runs my teacher business</h4><p>Learn it in: <b>How I Use Claude to Run My Teacher Business</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/using-claude-to-run-a-teacher-business/" target="_blank" rel="noopener">Get the business guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article></div>
-  <div class="hl-row"><a class="hl" href="https://www.instagram.com/stories/highlights/18121097227699014/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Claude Tips</b><small>Lots of ways I use it</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/18204095536248045/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>AI in the Classroom</b><small>Real examples</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17861632432758922/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>PBL</b><small>Project ideas</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17844653230766602/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Poe Projects</b><small>Balance in action</small></span></a></div>
-</section>
-<section class="wrap block" id="shop-claude" aria-labelledby="shelf-h">
-  <div class="block-head"><p class="eyebrow">Shop my Claude guides</p><h2 id="shelf-h" class="section-title">More Claude Guides</h2><p class="block-sub">Want to go deep on one thing? These walk you through it step by step.</p></div>
-  <div class="grid"><article class="card card-pink" data-search="pbl backwards planning with claude start with the final project and let claude help you plan backwards. ai pbl claude ">
-  <div class="cover"><img src="../covers/pblclaude.webp" alt="" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-tags"></div>
-    <h4>PBL Backwards Planning with Claude</h4>
-    <p>Start with the final project and let Claude help you plan backwards.</p>
-    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/pbl-backwards-planning-with-claude/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
-    
-  </div>
-</article><article class="card card-blue" data-search="annotation unlocked build annotation packets for any text, any grade, in about 10 minutes with ai. ai annotation ">
-  <div class="cover"><img src="../covers/annotunlock.webp" alt="" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-tags"></div>
-    <h4>Annotation Unlocked</h4>
-    <p>Build annotation packets for ANY text, any grade, in about 10 minutes with AI.</p>
-    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/annotation-unlocked/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DYD6ujaTbQF/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
-    
-  </div>
-</article><article class="card card-violet" data-search="how i use claude to run my teacher business for my fellow teacher creators: how i use claude behind the scenes. ai claude creator business ">
-  <div class="cover"><img src="../covers/claudebiz.webp" alt="" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-tags"></div>
-    <h4>How I Use Claude to Run My Teacher Business</h4>
-    <p>For my fellow teacher creators: how I use Claude behind the scenes.</p>
-    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/using-claude-to-run-a-teacher-business/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/Dd-vBqSTP80/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
-    
-  </div>
-</article></div>
-</section>
 <section class="wrap block" id="try" aria-labelledby="try-h">
   <div class="block-head"><p class="eyebrow">Copy, paste, done</p><h2 id="try-h" class="section-title">Try These Free</h2><p class="block-sub">Three of my favorite prompts, on the house. Copy one, paste it into Claude, and swap the [brackets] for your stuff.</p></div>
   <div class="pgrid"><article class="pcard card-pink">
@@ -882,42 +939,11 @@ Ask me some questions to make sure I get the best output possible.</div>
 </article></div>
   <div class="more-strip"><p><strong>That's 3 of my 41 moves.</strong> The other 38 (workshop boards, study tools, sub plans, rubrics, Projects, Skills, and more) are waiting in The Teacher Helper Project.</p><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">See what's inside<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </section>
-<section class="wrap block" id="inside" aria-labelledby="inside-h">
-  <div class="block-head"><p class="eyebrow">Sneak peek</p><h2 id="inside-h" class="section-title">What&#x27;s Inside</h2><p class="block-sub">Three levels, so you can start easy and grow into the advanced stuff.</p></div>
-  <div class="peek-grid"><article class="peek-card card-pink"><span class="peek-level">Level 1</span><h4>Claude for Beginners</h4><p>Copy-paste moves that get your night back: Backwards Unit, Sub Plans, Three Levels, Tricky Parent Email, Quick Rubric, Exit Tickets, and more.</p></article><article class="peek-card card-blue"><span class="peek-level">Level 2</span><h4>Build It</h4><p>Claude builds things you put on your screen and share with students: Workshop Board, Study Tool, Review Game, Student Hub, Bulk Create Table.</p></article><article class="peek-card card-violet"><span class="peek-level">Level 3</span><h4>Claude Advanced</h4><p>A Claude that already knows your classroom: Classroom HQ Project, Feedback Partner, PBL Remix Machine Skill, and Monday Week Ahead.</p></article></div>
-  <div class="showcase">
-    <p class="eyebrow" style="color:#B07400">See one I actually built</p>
-    <h3>The Outsiders study tool, for my real students</h3>
-    <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. It refuses anything off-topic, and yes, it has a 1960s vibe. The exact prompt is the Study Tool move in The Teacher Helper Project.</p>
-    <div class="btn-row"><a class="btn" href="https://claude.ai/public/artifacts/2df5f854-953e-4c0c-9c6c-d2101a53b97a" target="_blank" rel="noopener">Open the live tool<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-soft" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the prompt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  </div>
-</section>
-<section class="wrap block" id="guides" aria-labelledby="guides-h">
-  <div class="block-head"><p class="eyebrow">More done-for-you guides</p><h2 id="guides-h" class="section-title">Want It ALL?</h2><p class="block-sub">Already built, already pretty, ready for your classroom.</p><div class="cta-box">
-      <a class="cta-cover" href="https://mrsarabiarocks.thrivecart.com/back-to-school-growing-drive/" target="_blank" rel="noopener"><img src="../covers/bts.webp" alt="The Teacher Toolkit Drive" loading="lazy"></a>
-      <div class="cta-copy"><p><strong>Want ALL my guides in one place?</strong> My Teacher Toolkit Drive is my whole library in one link: AI and Canva prompt guides, a full year of agenda slides, annotation templates, projects, decor, sub plans, and more. Always growing, lifetime access.</p>
-      <div class="btn-row"><a class="btn" href="https://mrsarabiarocks.thrivecart.com/back-to-school-growing-drive/" target="_blank" rel="noopener">Get the whole bundle<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-soft" href="https://mrsarabiarocks.thrivecart.com/pbl-growing-drive/" target="_blank" rel="noopener">Get the PBL Drive<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-    </div></div>
-  <div class="grid"><article class="card card-pink" data-search="hot takes: ai and canva magic my beginner&#x27;s guide to bulk create. make a year of slides while your coffee is still hot. canva bulk create ai ">
-  <div class="cover"><img src="../covers/hottakes.webp" alt="" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-tags"></div>
-    <h4>Hot Takes: AI and Canva Magic</h4>
-    <p>My beginner&#x27;s guide to Bulk Create. Make a year of slides while your coffee is still hot.</p>
-    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/guide-bulk-creation-for-teachers/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DbYdTMAE6j0/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
-    
-  </div>
-</article><article class="card card-blue" data-search="interactive notebooks unlocked how to launch, grade, and create interactive notebooks with ai tools. ai inb interactive notebook ">
-  <div class="cover"><img src="../covers/inb.webp" alt="" loading="lazy"></div>
-  <div class="card-body">
-    <div class="card-tags"></div>
-    <h4>Interactive Notebooks Unlocked</h4>
-    <p>How to launch, grade, and create interactive notebooks with AI tools.</p>
-    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/interactive-notebooks-unlocked/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DaQbqbBBCoc/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
-    
-  </div>
-</article></div>
-  <h3 class="group-title" style="margin-top:40px">Start free</h3>
+<section class="wrap block" id="free-stuff" aria-labelledby="free-h">
+  <div class="block-head"><p class="eyebrow">Start here, it&#x27;s free</p><h2 id="free-h" class="section-title">Free Claude Stuff</h2><p class="block-sub">Watch how I use Claude in my real classroom, then grab my free guides. No email, no catch.</p></div>
+  <div class="gv-row"><a class="gv" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/DZdWKfXh55X.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">10.5K views</span></span><span class="gv-t">Backwards planning with Claude</span></a><a class="gv" href="https://www.instagram.com/reel/DazQIb2zTvd/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/DazQIb2zTvd.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">8.2K views</span></span><span class="gv-t">Claude adds photos to my Canva</span></a><a class="gv" href="https://www.instagram.com/reel/DV36MQkk3RD/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/DV36MQkk3RD.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">6.3K views</span></span><span class="gv-t">Claude builds my content plan</span></a><a class="gv" href="https://www.instagram.com/reel/DbvxI8TT2KU/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/DbvxI8TT2KU.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">6K views</span></span><span class="gv-t">My annotation packet skill</span></a><a class="gv" href="https://www.instagram.com/reel/Dc6Y1Uvz0KY/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/Dc6Y1Uvz0KY.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">5.8K views</span></span><span class="gv-t">History posters with Claude</span></a><a class="gv" href="https://www.instagram.com/reel/DWANJH3AH3l/" target="_blank" rel="noopener"><span class="gv-cover"><img src="/img/reels/DWANJH3AH3l.jpg" alt="" loading="lazy"><span class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="gv-views">5.1K views</span></span><span class="gv-t">End of year planning with Claude</span></a></div>
+  <div class="hl-row" style="margin-top:22px"><a class="hl" href="https://www.instagram.com/stories/highlights/18121097227699014/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Claude Tips</b><small>Lots of ways I use it</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/18204095536248045/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>AI in the Classroom</b><small>Real examples</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17861632432758922/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>PBL</b><small>Project ideas</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17844653230766602/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Poe Projects</b><small>Balance in action</small></span></a></div>
+  <h3 class="group-title" style="margin-top:40px">Free guides</h3>
   <div class="grid" style="margin-top:18px"><article class="card card-free" data-search="pbl prompt guide ai prompts to plan project based learning fast. ai pbl free">
   <div class="cover"><img src="../covers/pblprompt.webp" alt="" loading="lazy"></div>
   <div class="card-body">
@@ -943,6 +969,144 @@ Ask me some questions to make sure I get the best output possible.</div>
     <h4>Teacher Tools Cheat Sheet</h4>
     <p>The AI tools I tell EVERY teacher to try.</p>
     <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/aitoolscheatsheet/" target="_blank" rel="noopener">Get it free<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DWecIERE0nd/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
+    
+  </div>
+</article></div>
+</section>
+<section class="wrap block" id="watch" aria-labelledby="watch-h">
+  <div class="block-head"><p class="eyebrow">Claude demos</p><h2 id="watch-h" class="section-title">Watch It, Then Get It</h2><p class="block-sub">Tap play to watch a quick demo from my classroom, then grab the guide that teaches you to do it.</p></div>
+  <div class="demos"><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/Desvw-WTv6l/" target="_blank" rel="noopener" aria-label="Watch: Claude builds my workshop boards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude builds my workshop boards</h4><p>Learn it in: <b>The Workshop Board move</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get The Teacher Helper Project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener" aria-label="Watch: Backwards planning my PBL units"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Backwards planning my PBL units</h4><p>Learn it in: <b>PBL Backwards Planning with Claude</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/pbl-backwards-planning-with-claude/" target="_blank" rel="noopener">Get the PBL planning guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DYD6ujaTbQF/" target="_blank" rel="noopener" aria-label="Watch: Annotation packets for any text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Annotation packets for any text</h4><p>Learn it in: <b>Annotation Unlocked</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/annotation-unlocked/" target="_blank" rel="noopener">Get Annotation Unlocked<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DbBoju3veLA/" target="_blank" rel="noopener" aria-label="Watch: A whole year of agenda slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>A whole year of agenda slides</h4><p>Learn it in: <b>Agenda Slides + Bulk Create guide</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/180-daily-agenda-slides-canvabulkcreate/" target="_blank" rel="noopener">Get the slides + guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/DazQIb2zTvd/" target="_blank" rel="noopener" aria-label="Watch: Claude builds my Canva for me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude builds my Canva for me</h4><p>Learn it in: <b>Hot Takes: AI and Canva Magic</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/guide-bulk-creation-for-teachers/" target="_blank" rel="noopener">Get the Canva guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article class="demo"><a class="demo-play" href="https://www.instagram.com/reel/Dd-vBqSTP80/" target="_blank" rel="noopener" aria-label="Watch: Claude runs my teacher business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a><div class="demo-copy"><h4>Claude runs my teacher business</h4><p>Learn it in: <b>How I Use Claude to Run My Teacher Business</b></p><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/using-claude-to-run-a-teacher-business/" target="_blank" rel="noopener">Get the business guide<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article></div>
+  <div class="hl-row"><a class="hl" href="https://www.instagram.com/stories/highlights/18121097227699014/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Claude Tips</b><small>Lots of ways I use it</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/18204095536248045/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>AI in the Classroom</b><small>Real examples</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17861632432758922/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>PBL</b><small>Project ideas</small></span></a><a class="hl" href="https://www.instagram.com/stories/highlights/17844653230766602/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b>Poe Projects</b><small>Balance in action</small></span></a></div>
+</section>
+<section class="wrap block claude-shop" id="claude-products" aria-labelledby="cp-h">
+  <div class="block-head"><p class="eyebrow">Ready for more?</p><h2 id="cp-h" class="section-title">My Claude Products</h2><p class="block-sub">The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.</p></div>
+  <div class="claude-grid"><article class="card claude-card">
+  <a class="claude-img" href="https://mrsarabiarocks.thrivecart.com/my-daily-board/" target="_blank" rel="noopener"><img src="../covers/claude-dailyboard.webp" alt="My Daily Board" loading="lazy"></a>
+  <div class="card-body">
+    <h4>My Daily Board</h4>
+    <p class="claude-price">$27 one time</p>
+    <p class="claude-hook">I stopped paying a yearly subscription for my classroom screen... and built my own in Claude instead.</p>
+    <p>It&#x27;s the cork board I put on my projector every morning. Kids walk in, look up, and know EXACTLY what to do.</p>
+    <ul class="claude-list"><li>Countdown timer with a picture reveal</li><li>Noise meter and voice levels</li><li>A new attendance question every day</li><li>Start Here card, name picker, group maker</li><li>17 tools you pin or take off in one tap, plus 5 looks</li></ul>
+    <p class="claude-note">No renewal, no paying for features you never use. Plus the steps to build your own with Claude.</p>
+    <a class="btn" href="https://mrsarabiarocks.thrivecart.com/my-daily-board/" target="_blank" rel="noopener">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="claude-addon">Add Your AI Video Editor at checkout for $24</p>
+    <a class="peek" href="https://www.instagram.com/reel/DhA2StUxIbU/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Watch my board in action</span></a><a class="free-link" href="/my-daily-board/"><span>Already have it? Open your board</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</article><article class="card claude-card">
+  <a class="claude-img" href="https://mrsarabiarocks.thrivecart.com/ai-video-editor/" target="_blank" rel="noopener"><img src="../covers/claude-videoeditor.webp" alt="Your AI Video Editor" loading="lazy"></a>
+  <div class="card-body">
+    <h4>Your AI Video Editor</h4>
+    <p class="claude-price">$27 one time</p>
+    <p class="claude-hook">No timeline. No CapCut at 10pm.</p>
+    <p>The exact setup I use to turn my phone videos into finished reels with titles, captions, and sound effects... just by telling Claude what I want.</p>
+    <ul class="claude-list"><li>Hook titles, captions, and screenshots</li><li>Sound effects that pop at the right moment</li><li>Works on Mac and Windows</li><li>Your videos stay on your own computer</li></ul>
+    <p class="claude-note">You&#x27;ll need a paid Claude plan (Pro or Max) to run it.</p>
+    <a class="btn" href="https://mrsarabiarocks.thrivecart.com/ai-video-editor/" target="_blank" rel="noopener">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="claude-addon">Add The Teacher Helper Project at checkout for $24</p>
+    
+  </div>
+</article><article class="card claude-card">
+  <a class="claude-img" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener"><img src="../covers/claude-teacherhelper.webp" alt="The Teacher Helper Project" loading="lazy"></a>
+  <div class="card-body">
+    <h4>The Teacher Helper Project</h4>
+    <p class="claude-price">$27 one time</p>
+    <p class="claude-hook">Set it up ONE time, then just say the name of a move.</p>
+    <p>The playbook I drop into Claude so it plans, differentiates, and writes the way I do.</p>
+    <ul class="claude-list"><li>Ready-to-run moves for planning, differentiation, and more</li><li>Backwards Unit, Sub Plans, Three Levels</li><li>Tricky Parent Email, Workshop Board, and more</li><li>Your download link always has the newest version</li></ul>
+    <p class="claude-note">Beginner to advanced, all in one PDF.</p>
+    <a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get it<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="claude-addon">Add My Daily Board at checkout for $24</p>
+    <a class="peek" href="https://www.instagram.com/reel/Desvw-WTv6l/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Watch Claude build my workshop board</span></a>
+  </div>
+</article></div>
+</section>
+<section class="wrap block" id="teacher-helper" aria-labelledby="helper-h">
+  <div class="helper">
+    <div class="helper-covers">
+      <img class="helper-cover" src="img/teacher-helper-cover.jpg" alt="The Teacher Helper Project cover" loading="lazy">
+      <img class="helper-page" src="img/teacher-helper-page.jpg" alt="How The Teacher Helper Project works page" loading="lazy">
+    </div>
+    <div class="helper-copy">
+      <p class="eyebrow">My ultimate Claude teacher assistant guide</p>
+      <h2 id="helper-h" class="helper-title">The Teacher Helper Project</h2>
+      <p class="helper-lead">Drop it into Claude and it works the way I work. Make a Project, add the guide, and just say <b>"Do the Workshop Board move for The Raven."</b> Claude asks a few questions, then builds it.</p>
+      <ul class="helper-list">
+        <li><b>41 ready-to-run moves</b> for planning, differentiation, parent emails, PBL, annotation, and assessments</li>
+        <li><b>Build It:</b> workshop boards, student study tools, review games, and Canva Bulk Create</li>
+        <li><b>Claude Advanced:</b> Projects, Skills, and letting Claude do the work on your computer</li>
+        <li><b>Idea to Activity:</b> turn one rough idea into a one-pager, a full mini-unit, even a product you can sell</li>
+        <li><b>Real screenshots</b> from my classroom, plus links to every demo video</li>
+        <li><b>Always up to date:</b> one link that always has the newest version</li>
+      </ul>
+      <div class="btn-row"><a class="btn btn-big helper-btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get The Teacher Helper Project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <p class="helper-small">A PDF for your personal classroom use. Works with Claude, including the free account for verified K-12 teachers (<a href="https://claude.com/solutions/teachers" target="_blank" rel="noopener">check the teacher offer</a>).</p>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="inside" aria-labelledby="inside-h">
+  <div class="block-head"><p class="eyebrow">Sneak peek</p><h2 id="inside-h" class="section-title">What&#x27;s Inside</h2><p class="block-sub">Three levels, so you can start easy and grow into the advanced stuff.</p></div>
+  <div class="peek-grid"><article class="peek-card card-pink"><span class="peek-level">Level 1</span><h4>Claude for Beginners</h4><p>Copy-paste moves that get your night back: Backwards Unit, Sub Plans, Three Levels, Tricky Parent Email, Quick Rubric, Exit Tickets, and more.</p></article><article class="peek-card card-blue"><span class="peek-level">Level 2</span><h4>Build It</h4><p>Claude builds things you put on your screen and share with students: Workshop Board, Study Tool, Review Game, Student Hub, Bulk Create Table.</p></article><article class="peek-card card-violet"><span class="peek-level">Level 3</span><h4>Claude Advanced</h4><p>A Claude that already knows your classroom: Classroom HQ Project, Feedback Partner, PBL Remix Machine Skill, and Monday Week Ahead.</p></article></div>
+  <div class="showcase">
+    <p class="eyebrow" style="color:#B07400">See one I actually built</p>
+    <h3>The Outsiders study tool, for my real students</h3>
+    <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. It refuses anything off-topic, and yes, it has a 1960s vibe. The exact prompt is the Study Tool move in The Teacher Helper Project.</p>
+    <div class="btn-row"><a class="btn" href="https://claude.ai/public/artifacts/2df5f854-953e-4c0c-9c6c-d2101a53b97a" target="_blank" rel="noopener">Open the live tool<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-soft" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the prompt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+<section class="wrap block" id="shop-claude" aria-labelledby="shelf-h">
+  <div class="block-head"><p class="eyebrow">Shop my Claude guides</p><h2 id="shelf-h" class="section-title">More Claude Guides</h2><p class="block-sub">Want to go deep on one thing? These walk you through it step by step.</p></div>
+  <div class="grid"><article class="card card-pink" data-search="pbl backwards planning with claude start with the final project and let claude help you plan backwards. ai pbl claude ">
+  <div class="cover"><img src="../covers/pblclaude.webp" alt="" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-tags"></div>
+    <h4>PBL Backwards Planning with Claude</h4>
+    <p>Start with the final project and let Claude help you plan backwards.</p>
+    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/pbl-backwards-planning-with-claude/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
+    
+  </div>
+</article><article class="card card-blue" data-search="annotation unlocked build annotation packets for any text, any grade, in about 10 minutes with ai. ai annotation ">
+  <div class="cover"><img src="../covers/annotunlock.webp" alt="" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-tags"></div>
+    <h4>Annotation Unlocked</h4>
+    <p>Build annotation packets for ANY text, any grade, in about 10 minutes with AI.</p>
+    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/annotation-unlocked/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DYD6ujaTbQF/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
+    
+  </div>
+</article><article class="card card-violet" data-search="how i use claude to run my teacher business for my fellow teacher creators: how i use claude behind the scenes. ai claude creator business ">
+  <div class="cover"><img src="../covers/claudebiz.webp" alt="" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-tags"></div>
+    <h4>How I Use Claude to Run My Teacher Business</h4>
+    <p>For my fellow teacher creators: how I use Claude behind the scenes.</p>
+    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/using-claude-to-run-a-teacher-business/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/Dd-vBqSTP80/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
+    
+  </div>
+</article></div>
+</section>
+<section class="wrap block" id="guides" aria-labelledby="guides-h">
+  <div class="block-head"><p class="eyebrow">More done-for-you guides</p><h2 id="guides-h" class="section-title">Want It ALL?</h2><p class="block-sub">Already built, already pretty, ready for your classroom.</p><div class="cta-box">
+      <a class="cta-cover" href="https://mrsarabiarocks.thrivecart.com/back-to-school-growing-drive/" target="_blank" rel="noopener"><img src="../covers/bts.webp" alt="The Teacher Toolkit Drive" loading="lazy"></a>
+      <div class="cta-copy"><p><strong>Want ALL my guides in one place?</strong> My Teacher Toolkit Drive is my whole library in one link: AI and Canva prompt guides, a full year of agenda slides, annotation templates, projects, decor, sub plans, and more. Always growing, lifetime access.</p>
+      <div class="btn-row"><a class="btn" href="https://mrsarabiarocks.thrivecart.com/back-to-school-growing-drive/" target="_blank" rel="noopener">Get the whole bundle<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-soft" href="https://mrsarabiarocks.thrivecart.com/pbl-growing-drive/" target="_blank" rel="noopener">Get the PBL Drive<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+    </div></div>
+  <div class="grid"><article class="card card-pink" data-search="hot takes: ai and canva magic my beginner&#x27;s guide to bulk create. make a year of slides while your coffee is still hot. canva bulk create ai ">
+  <div class="cover"><img src="../covers/hottakes.webp" alt="" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-tags"></div>
+    <h4>Hot Takes: AI and Canva Magic</h4>
+    <p>My beginner&#x27;s guide to Bulk Create. Make a year of slides while your coffee is still hot.</p>
+    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/guide-bulk-creation-for-teachers/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DbYdTMAE6j0/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
+    
+  </div>
+</article><article class="card card-blue" data-search="interactive notebooks unlocked how to launch, grade, and create interactive notebooks with ai tools. ai inb interactive notebook ">
+  <div class="cover"><img src="../covers/inb.webp" alt="" loading="lazy"></div>
+  <div class="card-body">
+    <div class="card-tags"></div>
+    <h4>Interactive Notebooks Unlocked</h4>
+    <p>How to launch, grade, and create interactive notebooks with AI tools.</p>
+    <div class="card-actions"><a class="btn btn-small" href="https://mrsarabiarocks.thrivecart.com/interactive-notebooks-unlocked/" target="_blank" rel="noopener">Shop now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="peek" href="https://www.instagram.com/reel/DaQbqbBBCoc/" target="_blank" rel="noopener"><span class="peek-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span>Peek inside my classroom</span></a></div>
     
   </div>
 </article></div>
@@ -1026,9 +1190,6 @@ document.querySelectorAll('.wl-form').forEach(function (f) {
 
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
-
-
-
 <!--t26--><script>(function(){var b=document.getElementById('t26-btn'),p=document.getElementById('t26-panel');function s(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');}
 b.addEventListener('click',function(e){e.stopPropagation();s(p.hidden);});[].forEach.call(p.querySelectorAll('a'),function(a){a.addEventListener('click',function(){s(false);});});
 document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)s(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false);});})();</script><!--/t26-->
