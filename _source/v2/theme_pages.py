@@ -20,7 +20,7 @@ MAIN = [("Home", "/"), ("PBL Drive + Best Sellers", "/#favorites"), ("My Claude 
         ("January: Black Excellence Month", "/#month"), ("Shop the Classroom", "/#shop"), ("Reviews", "/#reviews"), ("Brands: work with me", "/mediakit/")]
 PAGES = {
     "free-claude-guide/index.html": ("t26-guide", [("Try these free", "#try"), ("Free Claude stuff + videos", "#free-stuff"), ("Watch it, then get it", "#watch"),
-                                                  ("My Claude products", "#claude-products"), ("The Teacher Helper Project", "#teacher-helper"), ("More Claude guides", "#shop-claude"), ("Follow me", "#follow")]),
+                                                  ("My Claude products", "#claude-products"), ("The Teacher Helper Project", "#teacher-helper"), ("What's inside", "#inside"), ("More Claude guides", "#shop-claude"), ("Follow me", "#follow")]),
     "mediakit/index.html": ("t26-kit", [("About me", "#about"), ("Brands I've worked with", "#brands"), ("My videos", "#videos"), ("What I offer", "#services"), ("Work with me", "#contact")]),
 }
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Pacifico&family=Inter:wght@400;600;800&display=swap">'
@@ -46,7 +46,6 @@ for rel, (cls, subs) in PAGES.items():
     s = re.sub(r"<html", f'<html class="{cls}"', s, count=1)
     s = s.replace("</head>", f'<!--t26-->{FONTS}<link rel="stylesheet" href="/theme-2026.css?v={VER}"><!--/t26-->\n</head>', 1)
     s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "<!--t26-->" + header(subs) + "<!--/t26-->", s, count=1)
-    s = s.replace("../logo-orange.webp", "../logo.webp")
     vid = '<!--t26--><video class="t26-bgvid" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" src="/img/hero-loop.mp4"></video><div class="t26-bgshade" aria-hidden="true"></div><!--/t26-->'
     if cls == "t26-guide":
         s, n = re.subn(r'(<header class="hero guide-hero"[^>]*>)', lambda m: m.group(1) + vid, s, count=1)

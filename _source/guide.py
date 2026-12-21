@@ -39,7 +39,7 @@ DEMOS = [
     ("DZdWKfXh55X", "Backwards planning my PBL units", "PBL Backwards Planning with Claude", "Get the PBL planning guide", C.TC + "pbl-backwards-planning-with-claude/"),
     ("DYD6ujaTbQF", "Annotation packets for any text", "Annotation Unlocked", "Get Annotation Unlocked", C.TC + "annotation-unlocked/"),
     ("DbBoju3veLA", "A whole year of agenda slides", "Agenda Slides + Bulk Create guide", "Get the slides + guide", C.TC + "180-daily-agenda-slides-canvabulkcreate/"),
-    ("DazQIb2zTvd", "Claude builds my Canva for me", "Hot Takes: AI and Canva Magic", "Get the Canva guide", C.TC + "guide-bulk-creation-for-teachers/"),
+    ("DazQIb2zTvd", "Claude builds my Canva for me", "The Teacher Helper Project (Bulk Create)", "Get The Teacher Helper Project", "https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/"),
     ("Dd-vBqSTP80", "Claude runs my teacher business", "How I Use Claude to Run My Teacher Business", "Get the business guide", C.TC + "using-claude-to-run-a-teacher-business/"),
 ]
 
@@ -529,44 +529,38 @@ def build_page():
   <div class="more-strip"><p><strong>That's 3 of my 47 shortcuts.</strong> The other 44 (workshop boards, study tools, sub plans, rubrics, Projects, Skills, and more) are waiting in The Teacher Helper Project.</p>{link(TEACHER_HELPER_URL, "See what's inside" + B.ARROW, "btn")}</div>
 </section>'''
 
-    helper_sec = f'''<section class="wrap block" id="teacher-helper" aria-labelledby="helper-h">
-  <div class="helper">
-    <div class="helper-covers">
-      <img class="helper-cover" src="img/teacher-helper-cover.jpg" alt="The Teacher Helper Project cover" loading="lazy">
-      <img class="helper-page" src="img/teacher-helper-page.jpg" alt="How The Teacher Helper Project works page" loading="lazy">
-    </div>
-    <div class="helper-copy">
-      <p class="eyebrow">My ultimate Claude teacher assistant guide</p>
-      <h2 id="helper-h" class="helper-title">The Teacher Helper Project</h2>
-      <p class="helper-lead">Drop it into Claude and it works the way I work. Make a Project, add the guide, and just say <b>"Do the Workshop Board shortcut for The Raven."</b> Claude asks a few questions, then builds it.</p>
-      <ul class="helper-list">
-        <li><b>47 ready-to-run shortcuts</b> for planning, differentiation, parent emails, PBL, annotation, and assessments</li>
-        <li><b>Build It:</b> workshop boards, student study tools, review games, and Canva Bulk Create</li>
-        <li><b>Claude Advanced:</b> Projects, Skills, and letting Claude do the work on your computer</li>
-        <li><b>Idea to Activity:</b> turn one rough idea into a one-pager, a full mini-unit, even a product you can sell</li>
-        <li><b>Real screenshots</b> from my classroom, plus links to every demo video</li>
-        <li><b>Always up to date:</b> one link that always has the newest version</li>
-      </ul>
-      <div class="btn-row">{link(TEACHER_HELPER_URL, "Get The Teacher Helper Project" + B.ARROW, "btn btn-big helper-btn")}</div>
-      <p class="helper-small">A PDF for your personal classroom use. Works with Claude, including the free account for verified K-12 teachers (<a href="https://claude.com/solutions/teachers" target="_blank" rel="noopener">check the teacher offer</a>).</p>
-    </div>
-  </div>
-</section>'''
-
     peeks = [
         ("Level 1", "Claude for Beginners", "Copy-paste shortcuts that get your night back: Backwards Unit, Sub Plans, Three Levels, Tricky Parent Email, Quick Rubric, Exit Tickets, and more."),
         ("Level 2", "Build It", "Claude builds things you put on your screen and share with students: Workshop Board, Study Tool, Review Game, Student Hub, Bulk Create Table."),
         ("Level 3", "Claude Advanced", "A Claude that already knows your classroom: Classroom HQ Project, Feedback Partner, PBL Remix Machine Skill, and Monday Week Ahead."),
     ]
     peek_cards = "".join(f'<article class="peek-card card-{TONES[i]}"><span class="peek-level">{e(a)}</span><h4>{e(t)}</h4><p>{e(d)}</p></article>' for i, (a, t, d) in enumerate(peeks))
-    peek_sec = f'''<section class="wrap block" id="inside" aria-labelledby="inside-h">
-  {B.head("What's Inside", "Three levels, so you can start easy and grow into the advanced stuff.", "inside-h", eyebrow="Sneak peek")}
-  <div class="peek-grid">{peek_cards}</div>
-  <div class="showcase">
-    <p class="eyebrow" style="color:#B07400">See one I actually built</p>
-    <h3>The Outsiders study tool, for my real students</h3>
-    <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. It refuses anything off-topic, and yes, it has a 1960s vibe. The exact prompt is the Study Tool shortcut in The Teacher Helper Project.</p>
-    <div class="btn-row">{B.a(OUTSIDERS, "Open the live tool" + B.ARROW, "btn")}{link(TEACHER_HELPER_URL, "Get the prompt" + B.ARROW, "btn btn-soft")}</div>
+    helper_sec = f'''<section class="wrap block" id="teacher-helper" aria-labelledby="helper-h">
+  <div class="th-split">
+    <div class="th-card">
+      <img class="th-cover" src="img/teacher-helper-cover.jpg" alt="The Teacher Helper Project cover" loading="lazy">
+      <p class="eyebrow">My ultimate Claude teacher assistant guide</p>
+      <h2 id="helper-h" class="helper-title">The Teacher Helper Project</h2>
+      <p class="helper-lead">Drop it into Claude and it works the way I work. Just say <b>"Do the Workshop Board shortcut for The Raven."</b> Claude asks a few questions, then builds it.</p>
+      <ul class="helper-list">
+        <li><b>47 ready-to-run shortcuts</b> for planning, differentiation, parent emails, PBL, and more</li>
+        <li><b>Real screenshots</b> from my classroom, plus every demo video</li>
+        <li><b>Always up to date:</b> one link that always has the newest version</li>
+      </ul>
+      {link(TEACHER_HELPER_URL, "Get The Teacher Helper Project" + B.ARROW, "btn helper-btn")}
+      <p class="helper-small">A PDF for your personal classroom use. Works with Claude, including the free account for verified K-12 teachers (<a href="https://claude.com/solutions/teachers" target="_blank" rel="noopener">check the teacher offer</a>).</p>
+    </div>
+    <div class="th-side" id="inside">
+      <p class="eyebrow">Sneak peek</p>
+      <h3 class="th-side-title">What's inside: 3 levels</h3>
+      <div class="th-levels">{peek_cards}</div>
+      <div class="showcase th-show">
+        <p class="eyebrow" style="color:#B07400">See one I actually built</p>
+        <h3>The Outsiders study tool, for my real students</h3>
+        <p>A student-facing coach for theme, motif, conflict, plot, and symbolism, built from our actual class materials. The exact prompt is the Study Tool shortcut.</p>
+        <div class="btn-row">{B.a(OUTSIDERS, "Open the live tool" + B.ARROW, "btn")}{link(TEACHER_HELPER_URL, "Get the prompt" + B.ARROW, "btn btn-soft")}</div>
+      </div>
+    </div>
   </div>
 </section>'''
 
@@ -698,9 +692,7 @@ def build_page():
 <div class="part-band part-paid" id="part-paid"><div class="wrap"><span class="part-num">Part 2</span><h2 class="part-title">Ready for more?</h2><p class="part-sub">The things I built with Claude and use EVERY week, plus my step-by-step guides.</p></div></div>
 {claude_sec}
 {helper_sec}
-{peek_sec}
 {shelf_sec}
-{guides_sec}
 {follow}
 </main>
 <div class="buybar" id="buybar" hidden>
