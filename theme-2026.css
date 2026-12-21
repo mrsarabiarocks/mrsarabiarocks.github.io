@@ -1,0 +1,108 @@
+/* Dec 2026 look, shared by the Free Claude Guide and the media kit so they match the homepage.
+   Loaded after each page's own styles. Header markup is added by _source/v2/theme_pages.py. */
+
+/* ---------- shared header (same as the homepage) ---------- */
+.t26-hdr{background:#fff;border-bottom:2px solid #111;position:sticky;top:0;z-index:60;font-family:Inter,system-ui,sans-serif;color:#111}
+.t26-hdr .t26-wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.t26-name{text-decoration:none;display:flex;align-items:baseline;gap:10px;color:#111}
+.t26-name .t26-scr{font-family:Pacifico,cursive;font-size:36px;line-height:1.2}
+.t26-name .t26-tag{font-family:"Titan One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:14px}
+.t26-right{display:flex;gap:10px;align-items:center}
+.t26-soc{display:flex;gap:6px}
+.t26-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;background:#fff;color:#111;border:2px solid #111;text-decoration:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.t26-soc a:hover{background:#111;color:#fff;transform:translate(-2px,-3px)}
+.t26-soc svg{width:20px;height:20px}
+.t26-menu-btn{min-height:44px;padding:0 16px;background:#F04BA7;color:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.t26-menu-btn:hover{transform:translate(-2px,-3px)}
+.t26-panel{position:absolute;right:max(24px,calc((100% - 1200px) / 2 + 24px));top:64px;z-index:70;background:#fff;border:2.5px solid #111;box-shadow:6px 6px 0 #111;padding:10px;display:flex;flex-direction:column;min-width:250px}
+.t26-panel[hidden]{display:none}
+.t26-panel a{padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;color:#111;border-bottom:1px solid #eee}
+.t26-panel a.main{font-weight:800}
+.t26-panel a:hover{background:#FDEAF5}
+@media (max-width:760px){.t26-soc,.t26-name .t26-tag{display:none}}
+
+/* ---------- Free Claude Guide ---------- */
+:root.t26-guide, :root.t26-guide[data-theme="dark"]{
+  --paper:#fff; --card:#fff; --text:#111; --muted:#444; --ink:#111; --line:#111;
+  --pink:#F04BA7; --violet:#7C5CE0; --blue:#4F7BE8; --sun:#FFD34E; --glow:#FFD3EC;
+  --night:#2B1F5C; --night-2:#3A2C74; --night-text:#fff;
+  --tint-pink:#FDE0F0; --tint-blue:#DCE6FF; --tint-violet:#E9E1FF; --tint-sun:#FFF1C9; --tint-free:#E6F8D8; --free:#2F7D22;
+  --icon-cut:#fff;
+  --f-display:"Titan One","Arial Black",Impact,sans-serif; --f-body:Inter,system-ui,sans-serif; --f-spaced:Inter,system-ui,sans-serif;
+  --shadow:5px 5px 0 #111; --shadow-sm:3px 3px 0 #111;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root.t26-guide:not([data-theme="light"]){
+  --paper:#fff; --card:#fff; --text:#111; --muted:#444; --ink:#111; --line:#111;
+  --tint-pink:#FDE0F0; --tint-blue:#DCE6FF; --tint-violet:#E9E1FF; --tint-sun:#FFF1C9; --tint-free:#E6F8D8; --free:#2F7D22; --icon-cut:#fff; color-scheme:light}}
+.t26-guide body{font-weight:400}
+.t26-guide .topnav{display:none}
+.t26-guide .hero{background:linear-gradient(rgba(253,224,240,.86),rgba(253,224,240,.86)),url(/img/room.webp) center/cover;color:#111;border-bottom:2px solid #111}
+.t26-guide .hero h1{color:#F04BA7;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:4px 4px 0 #111}
+.t26-guide .hero .tagline{font-family:Pacifico,cursive;text-transform:none;letter-spacing:0;color:#A3125F;font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.t26-guide .hero .bio, .t26-guide .hero p{color:#111}
+.t26-guide .hero-watch, .t26-guide .hero .brand-link{color:#111}
+.t26-guide .level-banner, .t26-guide .level-banner.adv{background:linear-gradient(rgba(43,31,92,.9),rgba(43,31,92,.9)),url(/img/night.webp) center/cover;border:2px solid #111;box-shadow:6px 6px 0 #F04BA7}
+.t26-guide .level-tag{background:#F04BA7;color:#fff}
+.t26-guide .eyebrow, .t26-guide .part-badge, .t26-guide .qr-scan{color:#A3125F}
+.t26-guide .reels-label, .t26-guide .home-tag{background:#F04BA7}
+.t26-guide .light-frame{background:linear-gradient(rgba(253,224,240,.9),rgba(253,224,240,.9)),url(/img/farm.webp) center/cover}
+.t26-guide .peek-play{background:#111;color:#FFD3EC}
+.t26-guide .demo-play{background:#F04BA7}
+.t26-guide .helper-btn, .t26-guide .more-strip .btn, .t26-guide .webinar .btn{background:#111 !important;color:#fff !important}
+.t26-guide .helper-list li::marker, .t26-guide .best-list li::marker{color:#F04BA7}
+.t26-guide .btn{background:#111;color:#fff;border:2px solid #111;box-shadow:3px 3px 0 #F04BA7}
+.t26-guide .btn:hover{background:#fff;color:#111}
+.t26-guide .btn-soft{background:#fff !important;color:#111 !important}
+.t26-guide .foot{background:#111;border-top:0}
+.t26-guide .social-hero{background:#fff;color:#111;border:2px solid #111}
+/* square, chunky, like the homepage */
+.t26-guide :is(.card,.cover img,.pcard,.peek-card,.way,.demo,.start,.helper,.helper-cover,.helper-page,.more-strip,.best-box,.best-cover img,.fan-box,.cta-box,.cta-cover img,.showcase,.waitlist,.webinar,.qrcard,.hl,.btn,.chip,.social,.quick,.review,.about-copy,.drive,.featnote,.bts-strip,.level-banner,.reels-frame,.promptbox,.buybar,.search-box,.vmodal-box,.menu-panel,.tag,.stats li,.wl-form input,.q-arrow){border-radius:0 !important}
+
+/* ---------- Media kit ---------- */
+:root.t26-kit, :root.t26-kit[data-theme="dark"]{
+  --bg:#fff; --surface:#fff; --ink:#111; --muted:#444; --line:#111;
+  --tan:#F04BA7; --brown:#A3125F; --espresso:#2B1F5C; --chip:#FDE0F0; --onDark:#fff;
+  --grad:linear-gradient(rgba(43,31,92,.9),rgba(43,31,92,.9)),url(/img/night.webp) center/cover;
+  --shadow:5px 5px 0 #111;
+  --display:"Titan One","Arial Black",Impact,sans-serif; --logo:"Titan One",Impact,sans-serif; --body:Inter,system-ui,sans-serif; --spaced:Inter,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root.t26-kit:not([data-theme="light"]){
+  --bg:#fff; --surface:#fff; --ink:#111; --muted:#444; --line:#111; --tan:#F04BA7; --brown:#A3125F; --espresso:#2B1F5C; --chip:#FDE0F0; color-scheme:light}}
+.t26-kit .hero-banner{background:linear-gradient(rgba(253,224,240,.86),rgba(253,224,240,.86)),url(/img/room.webp) center/cover;color:#111;border-bottom:2px solid #111}
+.t26-kit .hb-tag{background:#111;color:#fff;border-radius:0}
+.t26-kit .logo-name{color:#F04BA7;-webkit-text-stroke:2px #111;paint-order:stroke fill;text-shadow:4px 4px 0 #111}
+.t26-kit .logo-sub{font-family:Pacifico,cursive;text-transform:none;letter-spacing:0;color:#A3125F;font-size:clamp(1.5rem,3vw,2rem)}
+.t26-kit .hb-stats b{color:#111;text-shadow:2px 2px 0 #F04BA7}
+.t26-kit .hb-socials a{color:#111;border-color:#111;background:#fff;box-shadow:3px 3px 0 #111;border-radius:0}
+.t26-kit .hb-photo{-webkit-mask-image:none;mask-image:none;border-left:2px solid #111}
+.t26-kit .btn{border-radius:0;border:2px solid #111;box-shadow:3px 3px 0 #111;font-weight:800;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.t26-kit .btn:hover{transform:translate(-2px,-3px)}
+.t26-kit .btn-primary{background:#111;color:#fff}
+.t26-kit .btn-cream, .t26-kit .btn-light{background:#fff;color:#111}
+.t26-kit .contact{background:var(--grad)}
+.t26-kit .contact .btn{box-shadow:3px 3px 0 #F04BA7}
+.t26-kit .stats-band{background:#FDE0F0;border-block:2px solid #111}
+.t26-kit .vtile, .t26-kit .vtile.alt, .t26-kit .vtile.alt2{background:linear-gradient(rgba(43,31,92,.88),rgba(43,31,92,.88)),url(/img/me.webp) center/cover;border:2px solid #111}
+.t26-kit .vtile.alt{background:linear-gradient(rgba(240,75,167,.85),rgba(240,75,167,.85)),url(/img/room.webp) center/cover}
+.t26-kit .vtile.alt2{background:linear-gradient(rgba(79,123,232,.85),rgba(79,123,232,.85)),url(/img/farm.webp) center/cover}
+.t26-kit :is(.service,.quote,.platform,.stat,.cred,.brand,.pill,.vid-stats span,.about-photo,.contact-photo,.hero-photo,.vtile,.photo-grid figure,.photo-grid img){border-radius:0 !important;border:2px solid #111;box-shadow:4px 4px 0 #111}
+.t26-kit .pill{background:#FDE0F0}
+.t26-kit :is(.service,.quote,.platform,.brand,.pill,.vtile){transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
+.t26-kit :is(.service,.quote,.platform):hover{transform:translate(-3px,-5px) rotate(-.4deg);box-shadow:8px 9px 0 #111;border-color:#111}
+.t26-kit .brand:hover, .t26-kit .pill:hover{background:#FDE0F0;border-color:#111;transform:translate(-2px,-3px)}
+.t26-kit .vtile:hover{transform:translateY(-6px) scale(1.02) rotate(-.6deg)}
+.t26-kit .eyebrow{color:#A3125F}
+.t26-kit h2{color:#111}
+
+/* hover pop on the guide too */
+.t26-guide :is(.card,.pcard,.peek-card,.way,.demo,.start,.hl,.quick,.review){transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
+.t26-guide :is(.card,.pcard,.peek-card,.way,.demo,.start,.quick):hover{transform:translate(-3px,-5px) rotate(-.4deg);box-shadow:8px 9px 0 #111}
+.t26-guide .btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .15s}
+.t26-guide .btn:hover{transform:translate(-2px,-3px)}
+@media (prefers-reduced-motion: reduce){.t26-guide *, .t26-kit *{transition:none !important}.t26-guide :hover, .t26-kit :hover{transform:none !important}}
+
+/* media kit: square corners everywhere except play buttons */
+.t26-kit *:not(.play):not(.play *){border-radius:0 !important}
+.t26-kit .contact h2{color:#fff}
