@@ -35,6 +35,14 @@ BEST_SELLER = {
     "img": "pbl",
     "url": TC + "pbl-growing-drive/",
     "reel": ig("Ddq95n9D9z3"),
+    # "This week in my classroom" reels showing Drive projects, most viewed first (Dec 21, 2026)
+    "week_reels": [
+        (ig("DcXX03jzBnl"), "First week: multiple intelligences", "26.9K views"),
+        (ig("DdXyietTD6S"), "Internment Voices project", "6.8K views"),
+        (ig("DfFtVrLgY0n"), "Tell-Tale Heart movie posters", "4.5K views"),
+        (ig("Ddzil-Mzzsr"), "Prisoner of My Country found poems", "4.3K views"),
+        (ig("DeA4eshRjbu"), "My low tech, PBL-ish week", "2.7K views"),
+    ],
 }
 
 SPOTLIGHT = {
@@ -233,6 +241,87 @@ CLAUDE_FEATURE = {
     "free": "/free-claude-guide/",
     "reel": ig("Desvw-WTv6l"),
 }
+
+# Dec 2026: Claude for Teachers section (below the Drives, not at the top)
+CLAUDE_SHOP = {
+    "eyebrow": "Built with Claude, tested in my classroom",
+    "headline": "Claude for Teachers",
+    "sub": "Three things I made with Claude and use EVERY week. Each one is a one-time $27, and you can add a second one at checkout for $24.",
+    "addon_title": "How the add-on works",
+    "addon": [
+        "Every checkout has a box near the bottom that adds one more guide for $24 instead of $27.",
+        "After you pay, your download link (plus the add-on's link if you checked it) is right on the thank-you page and in your receipt email.",
+        "No coupon codes to hunt for. The add-on is the deal.",
+    ],
+}
+
+CLAUDE_PRODUCTS = [
+    dict(
+        t="My Daily Board",
+        price="$27 one time",
+        hook="I stopped paying a yearly subscription for my classroom screen... and built my own in Claude instead.",
+        d="It's the cork board I put on my projector every morning. Kids walk in, look up, and know EXACTLY what to do.",
+        bullets=[
+            "Countdown timer with a picture reveal",
+            "Noise meter and voice levels",
+            "A new attendance question every day",
+            "Start Here card, name picker, group maker",
+            "17 tools you pin or take off in one tap, plus 5 looks",
+        ],
+        note="No renewal, no paying for features you never use. Plus the steps to build your own with Claude.",
+        addon="Add Your AI Video Editor at checkout for $24",
+        u=TC + "my-daily-board/",
+        reel=(ig("DhA2StUxIbU"), "Watch my board in action"),
+        img="claude-dailyboard",
+        extra=("/my-daily-board/", "Already have it? Open your board"),
+        kw="claude daily board classroom screen projector timer noise meter attendance question morning name picker group maker",
+    ),
+    dict(
+        t="Your AI Video Editor",
+        price="$27 one time",
+        hook="No timeline. No CapCut at 10pm.",
+        d="The exact setup I use to turn my phone videos into finished reels with titles, captions, and sound effects... just by telling Claude what I want.",
+        bullets=[
+            "Hook titles, captions, and screenshots",
+            "Sound effects that pop at the right moment",
+            "Works on Mac and Windows",
+            "Your videos stay on your own computer",
+        ],
+        note="You'll need a paid Claude plan (Pro or Max) to run it.",
+        addon="Add The Teacher Helper Project at checkout for $24",
+        u=TC + "ai-video-editor/",
+        img="claude-videoeditor",
+        kw="claude ai video editor reels captions instagram tiktok content creator",
+    ),
+    dict(
+        t="The Teacher Helper Project",
+        price="$27 one time",
+        hook="Set it up ONE time, then just say the name of a move.",
+        d="The playbook I drop into Claude so it plans, differentiates, and writes the way I do.",
+        bullets=[
+            "47 ready-to-run moves",
+            "Backwards Unit, Sub Plans, Three Levels",
+            "Tricky Parent Email, Workshop Board, and more",
+            "Your download link always has the newest version",
+        ],
+        note="Beginner to advanced, all in one PDF.",
+        addon="Add My Daily Board at checkout for $24",
+        u=TC + "claude-guide-the-teacher-helper-project/",
+        img="claude-teacherhelper",
+        reel=(ig("Desvw-WTv6l"), "Watch Claude build my workshop board"),
+        kw="claude guide teacher helper project prompts moves lesson planning differentiation sub plans parent email",
+    ),
+]
+
+# Claude reels for the "See here" row, most viewed first (views as of Dec 21, 2026)
+CLAUDE_REELS = [
+    (ig("DZdWKfXh55X"), "Backwards planning with Claude", "10.5K views"),
+    (ig("DazQIb2zTvd"), "Claude adds photos to my Canva", "8.2K views"),
+    (ig("DV36MQkk3RD"), "Claude builds my content plan", "6.3K views"),
+    (ig("DbvxI8TT2KU"), "My annotation packet skill", "6K views"),
+    (ig("Dc6Y1Uvz0KY"), "History posters with Claude Design", "5.8K views"),
+    (ig("DWANJH3AH3l"), "End of year planning with Claude", "5.1K views"),
+]
 
 TOOLKIT = {
     "eyebrow": "Run your whole year",

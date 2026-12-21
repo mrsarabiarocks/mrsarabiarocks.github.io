@@ -163,6 +163,32 @@ def build():
     tk_list = "".join(f"<li>{e(x)}</li>" for x in C.BTS_INSIDE if x != "1. Start Here")
     pop_block = "".join(f'<div class="spot-reel">{one_reel(u, t)}</div>' for u, t in C.POPULAR_REELS)
 
+    csh = C.CLAUDE_SHOP
+    def claude_card(p):
+        bl = "".join(f"<li>{e(x)}</li>" for x in p["bullets"])
+        extra = ""
+        if p.get("reel"):
+            extra += peek(p["reel"][0], p["reel"][1])
+        if p.get("extra"):
+            extra += a(p["extra"][0], f'<span>{e(p["extra"][1])}</span>{ARROW}', "free-link")
+        search = " ".join([p["t"], p["d"], p["hook"], p.get("kw", "")]).lower()
+        return f'''<article class="card claude-card" data-search="{e(search)}">
+  {a(p["u"], f'<img src="{img_src(p["img"])}" alt="{e(p["t"])}" loading="lazy">', "claude-img")}
+  <div class="card-body">
+    <h4>{e(p["t"])}</h4>
+    <p class="claude-price">{e(p["price"])}</p>
+    <p class="claude-hook">{e(p["hook"])}</p>
+    <p>{e(p["d"])}</p>
+    <ul class="claude-list">{bl}</ul>
+    <p class="claude-note">{e(p["note"])}</p>
+    {a(p["u"], "Get it" + ARROW, "btn")}
+    <p class="claude-addon">{e(p["addon"])}</p>
+    {extra}
+  </div>
+</article>'''
+    claude_cards = "".join(claude_card(p) for p in C.CLAUDE_PRODUCTS)
+    claude_vids = "".join(a(u, f'<span class="peek-play">{PLAY}</span><span class="cv-t">{e(t)}</span><span class="cv-s">See it here &middot; {e(v)}</span>', "cvid") for u, t, v in C.CLAUDE_REELS)
+    addon_list = "".join(f"<li>{e(x)}</li>" for x in csh["addon"])
     cs = C.CLAUDE_SITE
     claude_cta = f'''<div class="cta-box cta-claude">
       <div class="cta-copy"><p class="eyebrow">{e(cs["eyebrow"])}</p><h3 class="cta-title">{e(cs["headline"])}</h3><p>{e(cs["body"])}</p>
@@ -181,8 +207,8 @@ def build():
 
     NAV = [
         ("best-seller", "PBL Drive", []),
-        ("claude", "Claude", []),
         ("toolkit", "Toolkit Drive", []),
+        ("claude", "Claude", []),
         ("popular", "Favorite Videos", []),
         ("shop", "Shop the Classroom", [(k, n) for k, n in C.SHOP_GROUPS]),
         ("teacher", "Teacher Guides", []),
@@ -194,7 +220,7 @@ def build():
         ("/free-claude-guide/", "Free Claude Guide", []),
     ]
     href = lambda i: i if i.startswith("/") else "#" + i
-    nav_inline = "".join(f'<a href="{href(i)}">{e(n)}</a>' for i, n, _ in NAV if i in ("best-seller", "claude", "toolkit", "shop", "free"))
+    nav_inline = "".join(f'<a href="{href(i)}">{e(n)}</a>' for i, n, _ in NAV if i in ("best-seller", "toolkit", "claude", "shop", "free"))
     nav_menu = "".join(
         f'<a class="menu-main" href="{href(i)}">{e(n)}</a>' + "".join(f'<a class="menu-sub" href="#{si}">{e(sn)}</a>' for si, sn in subs)
         for i, n, subs in NAV)
@@ -271,7 +297,8 @@ def build():
   </section>
 
 
-  <section class="wrap best hide-on-search" id="best-seller" aria-labelledby="best-h">
+  <div class="wrap duo hide-on-search">
+  <section class="best" id="best-seller" aria-labelledby="best-h">
     <div class="best-box">
       <div class="best-side">
         <a class="best-cover" href="{e(bs["url"])}" target="_blank" rel="noopener"><img src="{img_src(bs["img"])}" alt="The Growing Project Based Learning Google Drive" loading="lazy"></a>
@@ -283,30 +310,13 @@ def build():
         <p>{e(bs["body"])}</p>
         <ul class="best-list">{bs_stats}</ul>
         {a(bs["url"], "Get the PBL Drive" + ARROW, "btn btn-huge")}
-        {peek(bs["reel"])}
+        <div class="week-reels"><p class="week-h">See these projects in my classroom</p>{"".join(a(u, f'<span class="peek-play">{PLAY}</span><span><b>{e(t)}</b> <i>{e(v)}</i></span>', "week-link") for u, t, v in bs["week_reels"])}</div>
       </div>
     </div>
   </section>
 
 
-  <section class="wrap best feature-claude hide-on-search" id="claude" aria-labelledby="claude-h">
-    <div class="best-box">
-      <div class="best-side">
-        <a class="best-cover" href="{e(cf["url"])}" target="_blank" rel="noopener"><img src="{site_img(cf["img"])}" alt="The Teacher Helper Project guide cover" loading="lazy"></a>
-      </div>
-      <div class="best-copy">
-        <p class="eyebrow">{e(cf["eyebrow"])}</p>
-        <h2 id="claude-h" class="best-title">{e(cf["headline"])}</h2>
-        <p>{e(cf["body"])}</p>
-        <ul class="best-list">{cf_stats}</ul>
-        <div class="btn-row">{a(cf["url"], "Get The Teacher Helper Project" + ARROW, "btn btn-huge")}</div>
-        <a class="free-link" href="{e(cf["free"])}">New to Claude? Start with my FREE Claude Guide{ARROW}</a>
-        {peek(cf["reel"], "Watch Claude build my workshop board")}
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap best feature-toolkit hide-on-search" id="toolkit" aria-labelledby="toolkit-h">
+  <section class="best feature-toolkit" id="toolkit" aria-labelledby="toolkit-h">
     <div class="best-box">
       <div class="best-side">
         <a class="best-cover" href="{e(tk["url"])}" target="_blank" rel="noopener"><img src="{img_src(tk["img"])}" alt="{e(C.TOOLKIT_NAME)}" loading="lazy"></a>
@@ -320,6 +330,17 @@ def build():
         {a(tk["url"], "Get the Toolkit Drive" + ARROW, "btn btn-huge")}
         {peek(tk["reel"])}
       </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="wrap block claude-shop search-zone" id="claude" aria-labelledby="claude-h">
+    <div class="hide-on-search">{head(csh["headline"], csh["sub"], "claude-h", eyebrow=csh["eyebrow"])}</div>
+    <div class="claude-grid">{claude_cards}</div>
+    <div class="claude-vids hide-on-search"><h3>See Claude in my classroom</h3><div class="cvid-row">{claude_vids}</div></div>
+    <div class="claude-foot hide-on-search">
+      <div class="claude-how"><h3>{e(csh["addon_title"])}</h3><ul>{addon_list}</ul></div>
+      <div class="claude-free"><p class="eyebrow">Free for teachers</p><h3>New to Claude? Start here!</h3><p>My Free Claude Guide walks you through it step by step, with the exact prompts I use.</p>{a("/free-claude-guide/", "Open my Free Claude Guide" + ARROW, "btn")}</div>
     </div>
   </section>
 
