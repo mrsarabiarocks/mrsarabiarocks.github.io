@@ -8,6 +8,8 @@ Safe to run again: it replaces its own earlier additions.
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+import hashlib
+VER = hashlib.md5((ROOT / "theme-2026.css").read_bytes()).hexdigest()[:8]  # new link whenever the css changes, so browsers reload it
 HOME = (ROOT / "index.html").read_text()
 
 # social icons copied from the homepage header so they always match
@@ -42,7 +44,7 @@ for rel, (cls, subs) in PAGES.items():
     s = re.sub(r"<!--t26-->.*?<!--/t26-->", "", s, flags=re.S)       # undo an earlier run
     s = re.sub(r'<html([^>]*?) class="t26-[a-z]+"', r"<html\1", s)
     s = re.sub(r"<html", f'<html class="{cls}"', s, count=1)
-    s = s.replace("</head>", f'<!--t26-->{FONTS}<link rel="stylesheet" href="/theme-2026.css"><!--/t26-->\n</head>', 1)
+    s = s.replace("</head>", f'<!--t26-->{FONTS}<link rel="stylesheet" href="/theme-2026.css?v={VER}"><!--/t26-->\n</head>', 1)
     s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "<!--t26-->" + header(subs) + "<!--/t26-->", s, count=1)
     s = s.replace("../logo-orange.webp", "../logo.webp")
     vid = '<!--t26--><video class="t26-bgvid" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" src="/img/hero-loop.mp4"></video><div class="t26-bgshade" aria-hidden="true"></div><!--/t26-->'

@@ -625,7 +625,7 @@ def build_page():
     for p in prods:
         p["bullets"] = [b.replace("47 ready-to-run shortcuts", "47 ready-to-run shortcuts") for b in p["bullets"]]
     claude_sec = f'''<section class="wrap block claude-shop" id="claude-products" aria-labelledby="cp-h">
-  {B.head("My Claude Products", "The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Ready for more?")}
+  {B.head("My Claude Products", "The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Built with Claude, used every week")}
   <div class="claude-grid">{"".join(claude_card(p) for p in prods)}</div>
 </section>'''
 
@@ -691,9 +691,11 @@ def build_page():
 </header>
 
 <main>
+<div class="part-band part-free" id="part-free"><div class="wrap"><span class="part-num">Part 1</span><h2 class="part-title">The free stuff</h2><p class="part-sub">Prompts to copy, videos to watch, guides to grab. No email, no catch.</p></div></div>
 {teaser_sec}
 {free_sec}
 {videos}
+<div class="part-band part-paid" id="part-paid"><div class="wrap"><span class="part-num">Part 2</span><h2 class="part-title">Ready for more?</h2><p class="part-sub">The things I built with Claude and use EVERY week, plus my step-by-step guides.</p></div></div>
 {claude_sec}
 {helper_sec}
 {peek_sec}
