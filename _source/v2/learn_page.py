@@ -7,8 +7,8 @@ ENTER_FORM = form people fill in after Day 1.  FINISH_FORM = form people fill in
 """
 import hashlib, pathlib, re, sys
 
-ENTER_FORM = ""
-FINISH_FORM = ""
+ENTER_FORM = "10376471"
+FINISH_FORM = "10376494"
 PREVIEW = sys.argv[1:2] == ["preview"]
 GIVEAWAY = PREVIEW or bool(ENTER_FORM and FINISH_FORM)
 
