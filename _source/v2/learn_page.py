@@ -8,7 +8,7 @@ It closes by itself after January 10, 2027, 11:59pm Pacific.
 import hashlib, pathlib, re, sys
 
 KIT_FORM = "10376494"
-DAILY_FORM = "10376471"  # "10 Days: Entered", starts the 10 daily emails
+DAILY_FORM = "10376627"  # "10 Days: Intro sign-up", sends the welcome email, then the daily emails
 PREVIEW = sys.argv[1:2] == ["preview"]
 GIVEAWAY = PREVIEW or bool(KIT_FORM)
 
