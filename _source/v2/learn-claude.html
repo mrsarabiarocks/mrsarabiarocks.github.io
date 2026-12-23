@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://mrsarabiarocks.com/learn-claude-in-10-days/">
+<title>Learn Claude With Me in 10 Days</title>
+<meta name="claude:search" content="A free 10-day mini course page for teachers learning Claude, by Michaela Arabia, The Balanced Teach. Each day opens to a prompt to copy, a follow-up, a word of the day and a link to The Teacher Helper Project. White, black and Claude orange with chunky lettering. Also called a 10-day Claude challenge.">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Pacifico&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--o:#D97757;--d:#8C3F26;--p:#FCE3D6;--k:#111}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--k);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titan One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4.4vw,42px);text-transform:uppercase}
+.scr{font-family:Pacifico,cursive;color:#B85A3A;font-size:28px;line-height:1.3;margin:0}
+a{color:inherit}img{max-width:100%;display:block}.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;background:var(--k);color:#fff;border:2px solid var(--k);box-shadow:3px 3px 0 var(--o);font:800 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s}
+.btn:hover{transform:translate(-2px,-3px);background:#fff;color:var(--k)}.soft{background:#fff;color:var(--k)}
+:focus-visible{outline:3px solid #7C5CE0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>.hd{background:#fff;border-bottom:2px solid var(--k);position:sticky;top:0;z-index:9}.hd .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}.nm{text-decoration:none;display:flex;align-items:baseline;gap:10px}.nm span{font:34px/1.3 Pacifico,cursive}.nm b{font:14px "Titan One",Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase}@media(max-width:600px){.nm b{display:none}}
+.hero{background:linear-gradient(#fce3d6d9,#fce3d6d9),url(img/room.webp) center/cover;border-bottom:2px solid var(--k)}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:44px}
+.hero h1{font-size:clamp(46px,8.6vw,92px);text-transform:uppercase;color:var(--o);-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:4px 4px 0 #111}.hero .scr{font-size:clamp(28px,5vw,46px);margin:6px 0 10px;color:#A84A2B}.lead{font-size:18px;max-width:34em;margin:0 0 18px}
+.me{position:relative;justify-self:center;max-width:320px}.me .ph{border:3px solid var(--k);box-shadow:7px 7px 0 var(--o);aspect-ratio:4/5;object-fit:cover;width:100%;transform:rotate(2deg)}.me .lg{position:absolute;width:128px;left:-34px;bottom:-22px}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}input[type=email]{flex:1 1 210px;min-height:48px;padding:0 14px;border:2px solid var(--k);background:#fff;color:var(--k);font:16px Inter,system-ui,sans-serif}.fine{font-size:14px;margin:10px 0 0;max-width:44em}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:28px 44px}.me{max-width:210px}.me .lg{width:96px}}</style>
+<header class="hd"><div class="wrap"><a class="nm" href="https://mrsarabiarocks.com/"><span>Michaela</span><b>The Balanced Teach</b></a><a class="btn" href="#day-1">Start Day 1</a></div></header>
+<section class="hero"><div class="wrap"><div><h1>Learn Claude</h1><p class="scr">with me in 10 days</p>
+<p class="lead">One small thing a day, about 10 minutes, and you walk away with something you can use in your classroom. We start Saturday, December 26, so you'll be ready before the kids come back.</p>
+<form id="signup"><label for="email" style="position:absolute;left:-9999px">Your email</label><input id="email" type="email" required placeholder="Your school or home email" autocomplete="email"><button class="btn">Send me each day</button></form>
+<p class="fine" id="msg" role="status">Want it in your inbox? One email a day for 10 days, then a note when I make something new. Unsubscribe anytime. Not into email? Everything is right here on this page.</p></div>
+<div class="me"><img class="ph" src="img/me.webp" alt="Michaela Arabia"><img class="lg" src="img/logo-orange.webp" alt="Michaela, The Balanced Teach logo"></div></div></section>
+<style>.top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px;padding:44px 0 20px}.top p{margin:6px 0 0;max-width:42em}#count{font:22px "Titan One",Impact,sans-serif;margin:0}
+.day{border:2px solid var(--k);background:#fff;margin-bottom:14px;box-shadow:4px 4px 0 var(--k)}.day[open]{box-shadow:6px 6px 0 var(--o)}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:16px;align-items:center;padding-right:18px}summary::-webkit-details-marker{display:none}
+.n{font:400 38px "Titan One",Impact,sans-serif;align-self:stretch;display:grid;place-items:center;min-height:76px;background:var(--p);border-right:2px solid var(--k);transition:background .18s}summary:hover .n,.day[open] .n{background:var(--o);color:#fff;-webkit-text-stroke:4px #111;paint-order:stroke fill}.t{padding:12px 0}.t strong{font:400 21px/1.15 "Titan One",Impact,sans-serif;display:block}.t small{font-size:15px;color:#444}time{font-weight:800;font-size:14px;white-space:nowrap}
+.in{border-top:2px solid var(--k);padding:22px;display:grid;gap:22px}.hasreel{grid-template-columns:minmax(0,1fr) 190px}.mom{font-size:18px;font-weight:600;margin:0;max-width:40em}h4{margin:20px 0 8px;font-size:16px}.p{white-space:pre-wrap;border:2px dashed #B85A3A;padding:16px;margin-bottom:12px;max-width:70ch;overflow-wrap:anywhere}.w{max-width:68ch;margin:22px 0 14px}.did{display:inline-flex;gap:10px;align-items:center;font-weight:800;min-height:44px;cursor:pointer}.did input{width:24px;height:24px;accent-color:#B85A3A}
+.reel{font-weight:800;font-size:14px;text-decoration:none}.reel img{border:2px solid var(--k);width:100%;margin-bottom:8px;transition:transform .18s}.noimg{text-decoration:underline;font-size:16px}.reel:hover img{transform:rotate(-2deg) scale(1.03)}
+.nudge{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid var(--k);padding-top:18px;margin:0;font-weight:800;font-size:18px}.nudge small{display:block;font-weight:400;font-size:15px}.nudge .btn{flex:none}
+@media(max-width:640px){summary{grid-template-columns:56px minmax(0,1fr);gap:12px;padding-right:12px}.n{font-size:30px;grid-row:span 2}time{grid-column:2;padding-bottom:10px;margin-top:-14px}.in{padding:18px 16px}.hasreel{grid-template-columns:minmax(0,1fr)}.reel{display:flex;gap:14px;align-items:center}.reel img{width:84px;margin:0}.nudge{flex-direction:column;align-items:flex-start}}
+.half{background:var(--p);border-block:2px solid var(--k);margin:34px 0}.two{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center;padding-block:36px}.two>img{border:2px solid var(--k);box-shadow:6px 6px 0 var(--o)}.two p:not(.scr){max-width:60ch}
+.end{background:linear-gradient(#8c3f26ed,#8c3f26ed),url(img/night.webp) center/cover;color:#fff;border-top:2px solid var(--k);margin-top:44px}.end .two{grid-template-columns:minmax(0,1fr) 420px;padding-block:54px}.end .scr{color:#FFD3B6}.end .btn{background:#fff;color:#111}.end li{margin:6px 0}
+@media(max-width:820px){.two,.end .two{grid-template-columns:minmax(0,1fr)}.two>img{max-width:320px}}footer{background:#111;color:#fff;padding:26px 0;font-size:14px}</style>
+<main><div class="wrap"><div class="top"><div><h2>Pick your day</h2><p>Tap a day to open it. Copy the prompt, swap the [brackets] for your stuff, then say the follow-up. A free Claude account is enough to start. One rule for all 10 days: never put student names in Claude.</p></div><p id="count">0 of 10 done</p></div>
+<details class="day" id="day-1" open>
+<summary><b class="n">1</b><span class="t"><strong>Say hi and ask for ONE thing</strong><small>You'll make: An exit ticket for your first day back</small></span><time>Sat, Dec 26</time></summary>
+<div class="in"><div class="main"><p class="mom">It&#x27;s late, you still don&#x27;t have an exit ticket, and you&#x27;ve been staring at the same slide for ten minutes.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p1">I teach [grade] [subject]. My next lesson is on [topic] and by the end students should be able to [goal].
+
+Write me an exit ticket with 3 questions: one quick check, one that makes them explain their thinking, and one stretch question. It needs to fit on a half sheet of paper and take 5 minutes.
+
+Give me an answer key too.</div><button class="btn copy" data-c="p1">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f1">Question 2 is too easy. Make them use evidence from the lesson, and keep it to one or two sentences.</div><button class="btn soft copy" data-c="f1">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Prompt.</b> What you type to Claude. That&#x27;s it. It&#x27;s the directions you&#x27;d give a really good student aide.</p>
+<label class="did"><input type="checkbox" id="done-1"> I did Day 1</label></div>
+<p class="nudge"><span>Want these ready for ANY lesson? In my guide you just say the shortcut name and Claude builds it.<small>In The Teacher Helper Project: Exit Tickets</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-2">
+<summary><b class="n">2</b><span class="t"><strong>Make Claude interview YOU</strong><small>You'll make: A short &quot;about my classroom&quot; paragraph you&#x27;ll reuse all year</small></span><time>Sun, Dec 27</time></summary>
+<div class="in"><div class="main"><p class="mom">You keep getting worksheets that could be for any class in any state. That&#x27;s because Claude hasn&#x27;t met yours yet.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p2">I want you to get to know my classroom before you help me with anything. Interview me one question at a time, 8 questions max.
+
+Ask about my grade and subject, how long my class periods are, what my students are like as a group, how I like to teach, what I can&#x27;t stand, and what I need help with most.
+
+Do not ask for any student names or private information.
+
+When we&#x27;re done, write it up as one paragraph called &quot;About My Classroom&quot; that I can paste into any new chat.</div><button class="btn copy" data-c="p2">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f2">That sounds too fancy. Rewrite it the way I actually talk, and add that I like [paper and pencil / group work / movement].</div><button class="btn soft copy" data-c="f2">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Context.</b> The background Claude needs so it stops handing you generic stuff. Think sub notes, but for Claude.</p>
+<label class="did"><input type="checkbox" id="done-2"> I did Day 2</label></div>
+<p class="nudge"><span>Claude knows you now. My guide shows you how I set mine up so it plans the way I do.<small>In The Teacher Helper Project: The full setup</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-3">
+<summary><b class="n">3</b><span class="t"><strong>Don&#x27;t start over. Tell it what&#x27;s wrong.</strong><small>You'll make: One reading passage at three levels</small></span><time>Mon, Dec 28</time></summary>
+<div class="in"><div class="main"><p class="mom">The first answer was just okay, so you closed the tab and went back to doing it yourself.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p3">Here is a reading passage for my [grade] [subject] class: [paste passage].
+
+Rewrite it at 3 readiness levels while keeping the same key ideas and vocabulary goals:
+1. Below grade level (shorter sentences, more scaffolding)
+2. On grade level
+3. Above grade level (more complex text, a stretch question)
+
+For each version, add 2 comprehension questions and 1 discussion question. Do not water down the thinking, just the reading load.
+
+Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p3">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f3">The first level sounds babyish. Keep the sentences short but make it sound like it was written for a middle schooler.</div><button class="btn soft copy" data-c="f3">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Follow-up.</b> The second thing you say. This is where the good stuff happens, and it&#x27;s where most people quit.</p>
+<label class="did"><input type="checkbox" id="done-3"> I did Day 3</label></div>
+<p class="nudge"><span>This is ONE of my shortcuts. There are 47 of them.<small>In The Teacher Helper Project: Three Levels</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-4">
+<summary><b class="n">4</b><span class="t"><strong>Plan the unit backwards</strong><small>You'll make: Three final assessment ideas and a day-by-day map</small></span><time>Tue, Dec 29</time></summary>
+<div class="in hasreel"><div class="main"><p class="mom">January is coming, and all you have is a text, a blank calendar, and good intentions.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p4">You are helping me plan a unit using backwards design. I teach [grade] [subject]. The unit is on [text or topic] and I have [number] class periods of [length] minutes. I&#x27;m attaching my standards.
+
+Start with the end: give me 3 possible summative assessments students could do to show mastery. For each, tell me what standard or skill it proves.
+
+Then, once I pick one, we will map the daily lessons backward from it. Ask me which assessment I want before you build the calendar.
+
+Keep it real for my students. No busywork.
+
+Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p4">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f4">I like option 2. Map it backward, and leave me one catch-up day, because something always happens.</div><button class="btn soft copy" data-c="f4">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Upload.</b> Handing Claude a file, like your standards or your curriculum page, so it works from YOUR stuff.</p>
+<label class="did"><input type="checkbox" id="done-4"> I did Day 4</label></div><a class="reel" href="https://www.instagram.com/reel/DZdWKfXh55X/" target="_blank" rel="noopener"><img src="img/DZdWKfXh55X.jpg" alt="" loading="lazy"><span>Watch me do it: Backwards planning with Claude</span></a>
+<p class="nudge"><span>Got the unit? Now get the rubric to go with it.<small>In The Teacher Helper Project: Quick Rubric</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-5">
+<summary><b class="n">5</b><span class="t"><strong>Give Claude a home for your class</strong><small>You'll make: A Project that already has your standards, plans, and Day 2 paragraph</small></span><time>Wed, Dec 30</time></summary>
+<div class="in"><div class="main"><p class="mom">You&#x27;re tired of explaining your class to Claude every single time.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p5">First, click Projects, make a new one, and name it after your class. Add your standards, a unit plan, and your &quot;About My Classroom&quot; paragraph. Then ask:
+
+Look through everything in this Project. Tell me what you now know about my class in 5 bullet points, what&#x27;s missing that would help you plan with me, and 3 things you could help me with this month.</div><button class="btn copy" data-c="p5">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f5">Write me short instructions for this Project so you always follow my format: [your format]. Never ask me for student names.</div><button class="btn soft copy" data-c="f5">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Project.</b> A folder in Claude that remembers. Everything you drop in is there every time you open it.</p>
+<label class="did"><input type="checkbox" id="done-5"> I did Day 5</label></div>
+<p class="nudge"><span>Mine runs my whole week. Steal the setup.<small>In The Teacher Helper Project: Classroom HQ</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details></div>
+<aside class="half"><div class="wrap two"><img src="img/teacher-helper-page.jpg" alt="A real page from The Teacher Helper Project" loading="lazy"><div><p class="scr">You're halfway!</p><h2>This is a real page from my guide</h2><p>Five days in, and you've got Claude set up better than most people ever do. If you'd rather skip ahead, The Teacher Helper Project has all 47 shortcuts I use, with screenshots from my own classroom.</p><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">See the guide, $27</a></div></div></aside>
+<div class="wrap"><details class="day" id="day-6">
+<summary><b class="n">6</b><span class="t"><strong>Turn any text into an annotation page</strong><small>You'll make: A printable close-reading page, pencils required</small></span><time>Thu, Dec 31</time></summary>
+<div class="in"><div class="main"><p class="mom">They &quot;annotated&quot; it. Which means the whole page is yellow and nobody can tell you why.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p6">Turn this text into a close-reading page my [grade] students can print and write on: [paste text].
+
+Number the paragraphs. Add 5 margin prompts that ask students to notice something specific, not just highlight. Add 4 vocabulary words with simple definitions, and 3 questions at the end that need evidence from a paragraph number.
+
+Do not change any words in the original text. Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p6">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f6">Check every quote and paragraph number against the text I gave you. List anything that doesn&#x27;t match, then fix it.</div><button class="btn soft copy" data-c="f6">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Hallucination.</b> When Claude says something wrong and sounds very sure about it. This is why we check.</p>
+<label class="did"><input type="checkbox" id="done-6"> I did Day 6</label></div><a class="reel noimg" href="https://www.instagram.com/reel/DYD6ujaTbQF/" target="_blank" rel="noopener"><span>Watch me do it: Annotation packets for any text</span></a>
+<p class="nudge"><span>Now turn that same text into something they can study from.<small>In The Teacher Helper Project: Study Tool</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-7">
+<summary><b class="n">7</b><span class="t"><strong>Bring back centers</strong><small>You'll make: A workshop board with four rotations</small></span><time>Fri, Jan 1</time></summary>
+<div class="in"><div class="main"><p class="mom">You LOVE the idea of centers. You do not love planning four things at once.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p7">Help me plan one class period of centers. I teach [grade] [subject] and we&#x27;re working on [skill or text]. I have [length] minutes and 4 groups.
+
+Make 4 stations: one with me, one independent, one partner, and one hands-on. Only ONE can use a screen. Each needs directions a student can follow without asking me, and something they turn in.
+
+Use only supplies I already have: paper, pencils, scissors, glue, highlighters.
+
+Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p7">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f7">Station 3 will turn into social hour. Give them a job for each partner and something due when the timer goes off.</div><button class="btn soft copy" data-c="f7">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Constraint.</b> A limit you give Claude, like &quot;15 minutes&quot; or &quot;no screens.&quot; The more real you are, the better it gets.</p>
+<label class="did"><input type="checkbox" id="done-7"> I did Day 7</label></div><a class="reel noimg" href="https://www.instagram.com/reel/Desvw-WTv6l/" target="_blank" rel="noopener"><span>Watch me do it: Claude builds my workshop boards</span></a>
+<p class="nudge"><span>Watch Claude build the board that&#x27;s up in my room, then make your own.<small>In The Teacher Helper Project: Workshop Board</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-8">
+<summary><b class="n">8</b><span class="t"><strong>Build something students can click</strong><small>You'll make: A review game for your next unit</small></span><time>Sat, Jan 2</time></summary>
+<div class="in"><div class="main"><p class="mom">It&#x27;s review day and you&#x27;re about to make the same slideshow you made last year.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p8">Build me a review game as an artifact I can put on my screen. Topic: [unit or text]. Grade: [grade].
+
+Two teams, 15 questions in three difficulty levels, a scoreboard, and a button that shows the answer. Make the text big enough to read from the back row.
+
+Show me the questions and answers first so I can check them before you build it.
+
+Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p8">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f8">Add a steal button for the other team, and swap question 7 for one about [topic].</div><button class="btn soft copy" data-c="f8">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Artifact.</b> Something Claude builds that you can open and use, like a game or a study tool. Not just words in a chat.</p>
+<label class="did"><input type="checkbox" id="done-8"> I did Day 8</label></div>
+<p class="nudge"><span>Want ONE place where your students can find everything?<small>In The Teacher Helper Project: Student Hub</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-9">
+<summary><b class="n">9</b><span class="t"><strong>The stuff that eats your Sunday</strong><small>You'll make: A tricky parent email in two versions, plus emergency sub plans</small></span><time>Sun, Jan 3</time></summary>
+<div class="in"><div class="main"><p class="mom">It&#x27;s Sunday, there&#x27;s an email you&#x27;ve been avoiding, and your throat is starting to hurt.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p9">Help me write an email to a parent. Here is the situation, with no names: [describe what happened, plain and honest].
+
+Tone: warm, professional, and clear. I am not apologizing for holding a standard, but I want the parent on my team. Keep it short. Lead with something positive if there is one. End with a specific next step.
+
+Give me two versions: one softer, one more direct.
+
+Ask me some questions to make sure I get the best output possible.</div><button class="btn copy" data-c="p9">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f9">Now make me a one-day emergency sub plan for [grade] [subject] that needs only paper and pencils and that ANYONE could walk in and teach.</div><button class="btn soft copy" data-c="f9">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Tone.</b> How it sounds. Tell Claude &quot;warm but firm&quot; and you&#x27;ll get a very different email.</p>
+<label class="did"><input type="checkbox" id="done-9"> I did Day 9</label></div>
+<p class="nudge"><span>Keep a week of these for the day you wake up sick.<small>In The Teacher Helper Project: Sub Plans</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details><details class="day" id="day-10">
+<summary><b class="n">10</b><span class="t"><strong>Teach it once, use it all year</strong><small>You'll make: One saved Skill for the thing you ask for the most</small></span><time>Mon, Jan 4</time></summary>
+<div class="in"><div class="main"><p class="mom">You&#x27;ve typed the same directions six times this week. You&#x27;d never do that with a student.</p>
+<h4>Copy this into Claude</h4><div class="p" id="p10">I want to save something as a Skill so I never have to explain it again. The task I repeat the most is [exit tickets / rubrics / annotation pages].
+
+Interview me about how I like it done: the format, the length, what always has to be there, and what I hate. Then look at this example of one I love: [paste or attach].
+
+Write the Skill, then test it on [topic] so I can see if it sounds like me.</div><button class="btn copy" data-c="p10">Copy the prompt</button>
+<h4>Then say this</h4><div class="p" id="f10">Close, but fix [what&#x27;s off]. Update the Skill so it&#x27;s right next time too.</div><button class="btn soft copy" data-c="f10">Copy the follow-up</button>
+<p class="w"><b>Word of the day: Skill.</b> Directions you save so Claude does a job YOUR way every time, without you explaining it again.</p>
+<label class="did"><input type="checkbox" id="done-10"> I did Day 10</label></div>
+<p class="nudge"><span>You learned 10 things in 10 days. Here are all 47 shortcuts.<small>In The Teacher Helper Project: The whole guide</small></span><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get the guide</a></p></div></details></div>
+<section class="end"><div class="wrap two"><div><p class="scr">Don't stop at 10</p><h2>The Teacher Helper Project</h2><p>Drop it into Claude and it works the way I work. Say the shortcut name, answer a few questions, and Claude builds it.</p><ul><li>47 ready-to-run shortcuts for planning, differentiation, parent emails, and PBL</li><li>Real screenshots from my classroom, plus the demo videos</li><li>One link that always has the newest version</li></ul><a class="btn" href="https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/" target="_blank" rel="noopener">Get it for $27</a></div><img src="img/cover-th.webp" alt="The Teacher Helper Project cover"></div></section></main>
+<footer><div class="wrap">Michaela Arabia, The Balanced Teach. @middle_teacher_syndrome. For personal classroom use. Not affiliated with or endorsed by Anthropic.</div></footer>
+<script>{
+const $=i=>document.getElementById(i),K='lc10',get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch{return[]}};
+const boxes=[...document.querySelectorAll('.did input')],count=()=>$('count').textContent=boxes.filter(b=>b.checked).length+' of 10 done';
+const had=get();boxes.forEach(b=>{b.checked=had.includes(b.id);b.onchange=()=>{count();try{localStorage.setItem(K,JSON.stringify(boxes.filter(x=>x.checked).map(x=>x.id)))}catch{}}});count();
+document.querySelectorAll('.copy').forEach(b=>{const l=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied!'}catch{getSelection().selectAllChildren($(b.dataset.c));b.textContent='Selected, now press copy'}setTimeout(()=>b.textContent=l,1800)}});
+const go=()=>{const d=location.hash&&$(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true};addEventListener('hashchange',go);go();
+$('signup').onsubmit=ev=>{ev.preventDefault();$('msg').textContent='Preview only: this email was not saved. The box starts working once your Kit form is connected.'};
+}</script></body></html>
