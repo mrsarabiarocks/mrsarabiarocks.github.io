@@ -8,6 +8,7 @@ It closes by itself after January 10, 2027, 11:59pm Pacific.
 import hashlib, pathlib, re, sys
 
 KIT_FORM = "10376494"
+DAILY_FORM = "10376471"  # "10 Days: Entered", starts the 10 daily emails
 PREVIEW = sys.argv[1:2] == ["preview"]
 GIVEAWAY = PREVIEW or bool(KIT_FORM)
 
@@ -43,10 +44,11 @@ sub(r'<header class="hd">.*?</header>', ns["header"](subs))
 sub(r'<div class="top">', '<div class="top" id="days">')
 sub(r'<section class="end">', '<section class="end" id="teacher-helper">')
 
-sub(r'<form id="signup">.*?</form>\s*<p class="fine".*?</p>', '<a class="btn" href="#day-1">Start Day 1</a>\n<p class="fine">Everything is right here on this page, so save it and come back each day.</p>')
+sub(r'<form id="signup">.*?</form>\s*<p class="fine".*?</p>', '<a class="btn" href="#day-1">Start Day 1</a>\n<p class="fine">Everything is right here on this page, so save it and come back each day.</p>\n<!--give--><div class="daily"><form id="daily-form" action="@DAILY@" method="post"><input id="daily-email" type="email" name="email_address" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="btn">Email me each day</button></form><p id="daily-msg" role="status"></p><p class="fine" id="daily-note">Want it in your inbox? One email a day for 10 days, then a note when I make something new. Unsubscribe anytime.</p></div><!--/give-->')
 if GIVEAWAY:
     assert PREVIEW or KIT_FORM.isdigit()
     s = s.replace('action="@KIT@"', 'action="#" data-preview="1"' if PREVIEW else f'action="https://app.kit.com/forms/{KIT_FORM}/subscriptions"')
+    s = s.replace('action="@DAILY@"', 'action="#" data-preview="1"' if PREVIEW else f'action="https://app.kit.com/forms/{DAILY_FORM}/subscriptions"')
     s = s.replace("<!--give-->", "").replace("<!--/give-->", "")
 else:
     s = re.sub(r"<!--give-->.*?<!--/give-->", "", s, flags=re.S)
