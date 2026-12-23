@@ -44,6 +44,7 @@ def add(t, u, sec, img="", k=""):
     seen.add(t); IDX.append(dict(t=t, u=u, s=sec, i=img, k=low(t, sec, k)))
 for p in V["products"]: add(p["t"], p["u"], "Claude for teachers", p["img"], "claude ai " + p["hook"] + " " + p["d"])
 add("Free Claude Guide", "/free-claude-guide/", "Free", "", "claude ai free guide prompts beginner")
+add("Learn Claude With Me in 10 Days", "/learn-claude-in-10-days/", "Free", "", "claude ai free 10 day challenge course beginner prompts")
 for m in V["month"]: add(m["t"], m["u"], "January: Black Excellence Month", m["img"], m["d"] + " black history excellence")
 for g in V["allGroups"]:
     for p in g["items"]: add(p["t"], p["u"], g["name"], p["img"], p["k"])

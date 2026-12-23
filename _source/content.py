@@ -71,7 +71,7 @@ SPOTLIGHT = {
 OCT_FREE = {
     "eyebrow": "Free for October",
     "headline": "My spooky October slides, FREE",
-    "body": "This is what my students walk into every morning in October. Grab the template in Canva or ClassroomScreen, swap in your own agenda, and you're set for spooky season!",
+    "body": "This is what my students walk into every morning in October. Grab the template in Canva, swap in your own agenda, and you're set for spooky season!",
     "img": "octslides",
     "canva": "https://www.canva.com/design/DAHZDBcRBsw/M_XPlRH7-y8cnv_jcPf0xg/view",
     "cs": "https://classroomscreen.com/app/p/2ebe788a-46ee-4408-b1d3-d8ddec46574d/0",
@@ -98,7 +98,7 @@ PRODUCTS = [
     dict(s="spooky", t="Free Annotations Guide, Grades 5 to 12", d="Exactly how I teach annotating, step by step. Perfect before blacklight week!", u=TC + "annotations-guide-for-grades-5-12/", r=ig("DX-s1VWzEqv"), free=True, cv="Annotate!", kw="annotation free"),
 
     dict(s="spooky", t="FREE Poe Unit: 4 Weeks of Ideas", d="My whole month of Poe lesson ideas and plans, totally free. Start here!", u=T+"FREE-Edgar-Allan-Poe-Unit-4-Weeks-of-IDEAS-Lesson-Plans-10254735", tpt=True, free=True, img="tpt10254735", kw="poe halloween october free"),
-    dict(s="spooky", t="FREE October Slides Template", d="My spooky season slide templates, totally free. Grab the Canva version or the ClassroomScreen version and make them yours!", u="https://www.canva.com/design/DAHZDBcRBsw/M_XPlRH7-y8cnv_jcPf0xg/view", r=ig("De7jZ6qyjQk"), alt=("https://classroomscreen.com/app/p/2ebe788a-46ee-4408-b1d3-d8ddec46574d/0", "Or grab the ClassroomScreen version"), free=True, img="octslides", kw="october fall halloween slides canva classroomscreen free spooky"),
+    dict(s="spooky", t="FREE October Slides Template", d="My spooky season slide templates, totally free. Grab the Canva version and make it yours!", u="https://www.canva.com/design/DAHZDBcRBsw/M_XPlRH7-y8cnv_jcPf0xg/view", r=ig("De7jZ6qyjQk"), alt=None, free=True, img="octslides", kw="october fall halloween slides canva free spooky"),
 
     # ELA
     dict(s="ela", t="Edgar Allan Poe: 4-Week Bundle", d="ALL my Poe units in one bundle. A whole month of creepy, fully editable lessons.", u=TC + "edgar-allan-poe-4-week-bundle/", img="poebundle", kw="poe halloween october bundle"),
@@ -157,14 +157,14 @@ PRODUCTS = [
     dict(s="free", t="Shark Tank Project", d="Students invent a product and pitch it to the sharks.", u=TC + "free-shark-tank/", cv="Shark Tank", kw="pbl project"),
     dict(s="free", t="Lesson Plan and Sub Plan Template", d="Google Docs. Make a copy and go!", u="https://docs.google.com/document/d/13rkhzs4WCBjGETf5Nv78dnA3HotOSnOS/copy", img="subplan", kw="sub plans lesson plan"),
     dict(s="free", t="AI Prompt-Writing Guide", d="How to write prompts that actually get you what you want.", u="https://drive.google.com/file/d/1CODjXRAXyXIi6JX2XMr4RQbC8eN5IM1Y/view", cv="Prompt Guide", kw="ai prompts"),
-    dict(s="free", t="October Slides Template", d="My spooky season slide templates in Canva or ClassroomScreen. Make a copy and make them yours!", u="https://www.canva.com/design/DAHZDBcRBsw/M_XPlRH7-y8cnv_jcPf0xg/view", r=ig("De7jZ6qyjQk"), alt=("https://classroomscreen.com/app/p/2ebe788a-46ee-4408-b1d3-d8ddec46574d/0", "Or grab the ClassroomScreen version"), img="octslides", kw="october fall halloween slides canva classroomscreen spooky"),
+    dict(s="free", t="October Slides Template", d="My spooky season slide templates in Canva. Make a copy and make them yours!", u="https://www.canva.com/design/DAHZDBcRBsw/M_XPlRH7-y8cnv_jcPf0xg/view", r=ig("De7jZ6qyjQk"), alt=None, img="octslides", kw="october fall halloween slides canva spooky"),
     dict(s="free", t="There Will Come Soft Rains Annotations", d="Ray Bradbury's smart house story, set in August 2026. Standards-aligned annotation pages.", u="https://drive.google.com/file/d/1CuyV5YSYOY7Dfu5ytJEcJgpHS5V0jo0T/view", r=ig("DdDHMZnBb5C"), rl="Watch my explainer video", alt=("https://www.instagram.com/p/DbtOimDlN5R/", "See why I teach it first"), img="softrains", kw="ray bradbury there will come soft rains short story annotations annotation science fiction sci-fi back to school free"),
     dict(s="free", t="Daily Agenda Slides Template", d="Canva and Google Slides versions.", u="https://www.canva.com/design/DAGJc8K9FtU/rATziqhGmq4r6ZImHRCEsQ/view", img="agendafree", kw="agenda slides canva"),
     dict(s="free", t="Yearly Scope and Sequence Template", d="Map out your whole year in Google Slides.", u="https://docs.google.com/presentation/d/1XFMfXqxMUnQBuGOmCGB_qu6waSAjQ1uWiGI1whN5YqQ/edit", img="scope", kw="planning year"),
     dict(s="free", t="Socratic Seminar Guide", d="My rules and setup for discussions students actually lead.", u="https://drive.google.com/file/d/1-BM_l4P1ayUyQhdX1724t49aSVDyhk2C/view", img="socratic", kw="discussion"),
     dict(s="free", t="Name Tag Template", d="An editable Canva name tag for the first week.", u="https://www.canva.com/design/DAGI-xmdHdg/SLEHcUfRe4r9NGDSqUGr-w/view", img="nametag", kw="back to school canva"),
     dict(s="free", t="Hot Takes First Day Activity", d="An agree or disagree icebreaker that gets EVERYONE talking.", u="https://www.canva.com/design/DAGKxAy270c/oxtsgBim61xrBSggWuitOQ/view", img="hottakes1", kw="back to school icebreaker canva"),
-    dict(s="free", t="Morning ClassroomScreen", d="Make a copy of my morning screen setup.", u="https://classroomscreen.com/app/p/3949e989-50a8-4b9d-9cff-0db1f1eb4811/0", cv="Morning Screen", kw="classroomscreen morning"),
+    dict(s="free", t="Morning Classroom Board", d="Make a copy of my morning board setup.", u="https://classroomscreen.com/app/p/3949e989-50a8-4b9d-9cff-0db1f1eb4811/0", cv="Morning Classroom Board", kw="morning"),
     dict(s="free", t="How To Survive", d="A fun end-of-year activity where students write the survival guide.", u="https://drive.google.com/file/d/1IHXOlqylyBcKKFE0Psk6x5Q23kFbv-Gv/view", img="survive", kw="end of year"),
     dict(s="free", t="Indigenous Peoples Day Lesson", d="A primary source discussion lesson. Perfect for October!", u=T+"Indigenous-Peoples-Day-Primary-Source-Document-Discussion-Lesson-7327280", tpt=True, img="tpt7327280", kw="october history primary source"),
     dict(s="free", t="Figurative Language in Music", d="An art assessment where students find figurative language in songs.", u=T+"Figurative-Language-in-MUSIC-ART-Assessment-9746836", tpt=True, img="tpt9746836", kw="figurative language music"),
@@ -259,7 +259,7 @@ CLAUDE_PRODUCTS = [
     dict(
         t="My Daily Board",
         price="$27 one time",
-        hook="I stopped paying a yearly subscription for my classroom screen... and built my own in Claude instead.",
+        hook="I stopped paying a yearly subscription for my morning board... and built my own in Claude instead.",
         d="It's the cork board I put on my projector every morning. Kids walk in, look up, and know EXACTLY what to do.",
         bullets=[
             "Countdown timer with a picture reveal",

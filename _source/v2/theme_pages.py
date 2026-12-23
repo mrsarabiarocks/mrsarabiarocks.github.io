@@ -16,7 +16,7 @@ HOME = (ROOT / "index.html").read_text()
 SOC = re.findall(r'<a class="soc" href="([^"]+)" aria-label="([^"]+)"[^>]*>(<svg.*?</svg>)</a>', re.search(r"<header .*?</header>", HOME, re.S).group(0), re.S)
 assert len(SOC) == 4, SOC
 
-MAIN = [("Home", "/"), ("PBL Drive + Best Sellers", "/#favorites"), ("My Claude Stuff", "/#new"), ("Free Claude Guide", "/free-claude-guide/"),
+MAIN = [("Home", "/"), ("PBL Drive + Best Sellers", "/#favorites"), ("My Claude Stuff", "/#new"), ("Learn Claude in 10 Days (free)", "/learn-claude-in-10-days/"), ("Free Claude Guide", "/free-claude-guide/"),
         ("January: Black Excellence Month", "/#month"), ("Shop the Classroom", "/#shop"), ("Reviews", "/#reviews"), ("Brands: work with me", "/mediakit/")]
 PAGES = {
     "free-claude-guide/index.html": ("t26-guide", [("Try these free", "#try"), ("Free Claude stuff + videos", "#free-stuff"), ("Watch it, then get it", "#watch"),

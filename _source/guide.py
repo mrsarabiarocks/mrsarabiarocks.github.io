@@ -117,7 +117,7 @@ BEGINNER = [
     ]),
     ("Copy-paste prompt", "Workshop and station boards", "Run stations without repeating directions 40 times. One board on the screen shows every group where to go, what to do, and how much time is left.", [
         ("Build a reading workshop board", "When you have color groups rotating through stations and want everything on one screen.",
-         "Build me a reading workshop board for my [grade] class as a single web page I can put on my classroom screen. The text is [text or topic].\n\nMy groups are [Blue, Red, Orange, Green] and they rotate through [number] blocks. The stations are: [station 1 and where it is], [station 2 and where it is], [station 3 and where it is]. One station is a teacher meeting with me.\n\nInclude: a schedule tab showing which station each group is at during each block, a directions tab with numbered steps, an example, and a sentence starter for every station, what to bring, a big countdown timer I can start and reset, and a points tracker for each group.\n\nMake it look like [theme, like a spooky Poe vibe], easy to read from the back of the room, and fun." + ASK,
+         "Build me a reading workshop board for my [grade] class as a single web page I can put up on my projector. The text is [text or topic].\n\nMy groups are [Blue, Red, Orange, Green] and they rotate through [number] blocks. The stations are: [station 1 and where it is], [station 2 and where it is], [station 3 and where it is]. One station is a teacher meeting with me.\n\nInclude: a schedule tab showing which station each group is at during each block, a directions tab with numbered steps, an example, and a sentence starter for every station, what to bring, a big countdown timer I can start and reset, and a points tracker for each group.\n\nMake it look like [theme, like a spooky Poe vibe], easy to read from the back of the room, and fun." + ASK,
          [], None, "Swap in your own stations. Mine have included an escape room, a choice board, and a teacher meeting."),
     ]),
     ("Copy-paste prompt", "Mastering Claude and Bulk Create", "The move that made me go viral: build the content once with Claude, then let Canva's Bulk Create spin up a whole year of slides in one go. This is how you make 180 things without making 180 things.", [
@@ -678,7 +678,7 @@ def build_page():
       <h1><span>Claude for</span> <span>Teachers</span></h1>
       <p class="tagline">By Mrs. Arabia</p>
       <p class="bio">Turn Claude into YOUR teacher assistant. 47 ready-to-run shortcuts that plan, differentiate, and build things for your real class, tested in my own classroom first.</p>
-      <div class="hero-btns"><a class="btn hero-helper" href="#try">Start with the free stuff{B.ARROW}</a><a class="hero-watch" href="#claude-products">See my Claude products</a></div>
+      <div class="hero-btns"><a class="btn hero-helper" href="#try">Start with the free stuff{B.ARROW}</a><a class="hero-watch" href="/learn-claude-in-10-days/">New: learn Claude with me in 10 days</a><a class="hero-watch" href="#claude-products">See my Claude products</a></div>
       <nav class="socials" aria-label="Follow me">{B.socials("social-hero")}</nav>
     </div>
   </div>
