@@ -1,12 +1,16 @@
 """Build /learn-claude-in-10-days/ from _source/v2/learn-claude.html (all the words live there).
 
     python3 _source/v2/learn_page.py
-KIT_FORM_ID: leave "" and the page shows a Start Day 1 button instead of an email box.
-Put the number of the Kit form here and the email box appears and sends sign-ups to Kit.
+The giveaway (Day 1 entry box, finish box, rules page) only appears once BOTH Kit form numbers are filled in:
+ENTER_FORM = form people fill in after Day 1.  FINISH_FORM = form people fill in after all 10 days (draw the winner from this one).
+    python3 _source/v2/learn_page.py preview OUTFOLDER   makes a private preview with pretend forms.
 """
 import hashlib, pathlib, re, sys
 
-KIT_FORM_ID = ""
+ENTER_FORM = ""
+FINISH_FORM = ""
+PREVIEW = sys.argv[1:2] == ["preview"]
+GIVEAWAY = PREVIEW or bool(ENTER_FORM and FINISH_FORM)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -40,12 +44,14 @@ sub(r'<header class="hd">.*?</header>', ns["header"](subs))
 sub(r'<div class="top">', '<div class="top" id="days">')
 sub(r'<section class="end">', '<section class="end" id="teacher-helper">')
 
-if KIT_FORM_ID:
-    assert KIT_FORM_ID.isdigit()
-    s = s.replace('<form id="signup">', f'<form id="signup" action="https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions" method="post">')
-    s = s.replace('<input id="email" type="email"', '<input id="email" name="email_address" type="email"')
+sub(r'<form id="signup">.*?</form>\s*<p class="fine".*?</p>', '<a class="btn" href="#day-1">Start Day 1</a>\n<p class="fine">Everything is right here on this page, so save it and come back each day.</p>')
+if GIVEAWAY:
+    for tok, num in (("@ENTER@", ENTER_FORM), ("@FINISH@", FINISH_FORM)):
+        assert PREVIEW or num.isdigit()
+        s = s.replace(f'action="{tok}"', 'action="#" data-preview="1"' if PREVIEW else f'action="https://app.kit.com/forms/{num}/subscriptions"')
+    s = s.replace("<!--give-->", "").replace("<!--/give-->", "")
 else:
-    sub(r'<form id="signup">.*?</form>\s*<p class="fine".*?</p>', '<a class="btn" href="#day-1">Start Day 1</a>\n<p class="fine">No sign-up needed. Everything is right here on this page, so save it and come back each day.</p>')
+    s = re.sub(r"<!--give-->.*?<!--/give-->", "", s, flags=re.S)
 sub(r"\$\('signup'\)\.onsubmit=.*?\};\n", "")
 sub(r'</body>', ns["SCRIPT"] + "</body>")
 
@@ -53,10 +59,18 @@ s = s.replace("img/DZdWKfXh55X.jpg", "/img/reels/DZdWKfXh55X.jpg").replace("img/
 s = s.replace("img/teacher-helper-page.jpg", "/free-claude-guide/img/teacher-helper-page.jpg")
 s = re.sub(r'(["(])img/', r"\1/img/", s)
 
+RULES = HERE / "learn-rules.html"
+r = RULES.read_text().replace("@HEADER@", ns["header"]([])).replace("@SCRIPT@", ns["SCRIPT"]).replace("@VER@", ns["VER"])
+assert "\u2014" not in r
 for p in set(re.findall(r'["(](/[\w./-]+\.(?:webp|jpg|png|css))', s)):
     assert (ROOT / p.lstrip("/")).exists(), p
 assert "Preview only" not in s and "\u2014" not in s
-out = ROOT / "learn-claude-in-10-days" / "index.html"
-out.parent.mkdir(exist_ok=True)
-out.write_text(s)
-print("built", out)
+if PREVIEW:
+    out = pathlib.Path(sys.argv[2]); (out / "rules").mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(s); (out / "rules" / "index.html").write_text(r)
+else:
+    out = ROOT / "learn-claude-in-10-days"; out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(s)
+    if GIVEAWAY:
+        (out / "rules").mkdir(exist_ok=True); (out / "rules" / "index.html").write_text(r)
+print("built", out, "giveaway on" if GIVEAWAY else "giveaway off")
