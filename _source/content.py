@@ -148,7 +148,7 @@ PRODUCTS = [
     dict(s="teacher", t="Gemini, ChatGPT and Canva Coding Prompts", d="The prompts I can't live without. Copy, paste, done.", u=TC + "geminichatgptcanva-prompts/", img="prompts", kw="ai canva code chatgpt gemini"),
     dict(s="teacher", t="PBL Backwards Planning with Claude", d="Start with the final project and let Claude help you plan backwards.", u=TC + "pbl-backwards-planning-with-claude/", r=ig("DZdWKfXh55X"), img="pblclaude", kw="ai pbl claude"),
     dict(s="teacher", t="Digital Lesson Planner", d="Plan lessons and track accommodations and behavior, all in one place.", u=TC + "ai--digital-tools/", img="planner", kw="planner accommodations behavior google"),
-    dict(s="teacher", t="How I Use Claude to Run My Teacher Business", d="For my fellow teacher creators: how I use Claude behind the scenes.", u=TC + "using-claude-to-run-a-teacher-business/", r=ig("Dd-vBqSTP80"), img="claudebiz", kw="ai claude creator business"),
+    dict(s="teacher", t="How I Use Claude to Run My Business", d="24 shortcuts for making content, selling your stuff, pitching brands, and keeping it all straight. For teachers, creators, and anyone with something to sell.", u=TC + "using-claude-to-run-a-teacher-business/", r=ig("Dd-vBqSTP80"), img="claudebusiness", kw="ai claude business sell content brand deals creator pricing"),
     dict(s="teacher", t="AI and Digital Tools Masterclass", d="My self-paced PD with video tutorials and templates. This is what teacher PD should look like!", u=TC + "aidigital-tools-pd-self-paced/", r=ig("DZsWa_uDBBw"), cv="AI Masterclass", kw="ai pd professional development"),
 
     # Free
@@ -246,7 +246,7 @@ CLAUDE_FEATURE = {
 CLAUDE_SHOP = {
     "eyebrow": "Built with Claude, tested in my classroom",
     "headline": "Claude for Teachers",
-    "sub": "Three things I made with Claude and use EVERY week. Each one is a one-time $27, and you can add a second one at checkout for $24.",
+    "sub": "Four things I made with Claude and use EVERY week. Each one is a one-time $27, and you can add a second one at checkout for $24.",
     "addon_title": "How the add-on works",
     "addon": [
         "Every checkout has a box near the bottom that adds one more guide for $24 instead of $27.",
@@ -310,6 +310,23 @@ CLAUDE_PRODUCTS = [
         img="claude-teacherhelper",
         reel=(ig("Desvw-WTv6l"), "Watch Claude build my workshop board"),
         kw="claude guide teacher helper project prompts moves shortcuts lesson planning differentiation sub plans parent email",
+    ),
+    dict(
+        t="How I Use Claude to Run My Business",
+        price="$27 one time",
+        hook="24 shortcuts for making content, selling your stuff, pitching brands, and keeping it all straight.",
+        d="For teachers, creators, and anyone with something to sell.",
+        bullets=[
+            "Make your content: Script It, Caption It, and more",
+            "Make something to sell, from idea to sales page",
+            "Get paid by brands: rate card, cold pitch, counter offer",
+            "Run it all: money tracker and brand deal tracker",
+        ],
+        note="Works on Claude's free plan. You only need a paid plan for the autopilot shortcut.",
+        addon="Add Your AI Video Editor at checkout for $24",
+        u=TC + "using-claude-to-run-a-teacher-business/",
+        img="claude-business",
+        kw="ai claude business sell content brand deals creator pricing",
     ),
 ]
 

@@ -40,7 +40,7 @@ DEMOS = [
     ("DYD6ujaTbQF", "Annotation packets for any text", "Annotation Unlocked", "Get Annotation Unlocked", C.TC + "annotation-unlocked/"),
     ("DbBoju3veLA", "A whole year of agenda slides", "Agenda Slides + Bulk Create guide", "Get the slides + guide", C.TC + "180-daily-agenda-slides-canvabulkcreate/"),
     ("DazQIb2zTvd", "Claude builds my Canva for me", "The Teacher Helper Project (Bulk Create)", "Get The Teacher Helper Project", "https://mrsarabiarocks.thrivecart.com/claude-guide-the-teacher-helper-project/"),
-    ("Dd-vBqSTP80", "Claude runs my teacher business", "How I Use Claude to Run My Teacher Business", "Get the business guide", C.TC + "using-claude-to-run-a-teacher-business/"),
+    ("Dd-vBqSTP80", "Claude runs my teacher business", "How I Use Claude to Run My Business", "Get the business guide", C.TC + "using-claude-to-run-a-teacher-business/"),
 ]
 
 # ---------- Reels that play right on the page ----------
@@ -183,7 +183,7 @@ CONFLICT: Main conflict should be person vs. self or person vs. society.
 RULES: Refuse to answer anything not related to The Outsiders. Fun, engaging, student-friendly design with a 1960s Outsiders vibe."""
 
 GUIDE_PRODUCTS = [  # titles from content.py, shown as the same cards as the homepage
-    "PBL Backwards Planning with Claude", "Annotation Unlocked", "How I Use Claude to Run My Teacher Business",
+    "PBL Backwards Planning with Claude", "Annotation Unlocked",
     "Hot Takes: AI and Canva Magic", "Interactive Notebooks Unlocked",
 ]
 FREE_PRODUCTS = ["PBL Prompt Guide", "Free Annotations Guide, Grades 5 to 12", "Teacher Tools Cheat Sheet"]
@@ -427,6 +427,14 @@ body.no-scroll { overflow: hidden; }
 .helper-btn { background: #D97757 !important; color: #FFFFFF !important; }
 .helper-small { font-size: .88rem; color: var(--muted); font-weight: 700; }
 @media (max-width: 860px) { .helper { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 24px; } .helper-covers { max-width: 380px; margin: 0 auto; } }
+/* four Claude products: 4 across, then 2 by 2 (phones keep the swipe row from style.css) */
+.claude-card:nth-child(4) { --card-tint: var(--tint-free, #E6F8D8); }
+@media (min-width: 1081px) { .claude-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 761px) and (max-width: 1080px) { .claude-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } }
+@media (min-width: 761px) { #shop-claude .grid { grid-template-columns: repeat(2, minmax(0, 300px)) !important; justify-content: center !important; } }
+.claude-pkg { margin-top: 28px; text-align: center; font-size: 1.3rem; font-weight: 800; line-height: 1.4; color: #FFFFFF; }
+.claude-pkg-link { color: #FFD3B6; text-underline-offset: 4px; display: inline-block; padding: 4px 0; }
+.claude-pkg-link:hover { color: #FFFFFF; }
 .more-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding: 18px 22px; background: var(--tint-pink); border: 3px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .more-strip p { flex: 1; min-width: 240px; }
 .more-strip .btn { background: #D97757; color: #FFF; }
@@ -564,13 +572,13 @@ def build_page():
   </div>
 </section>'''
 
-    shelf = "".join(B.card(by_title[t], TONES[i % 4]) for i, t in enumerate(GUIDE_PRODUCTS[:3]) if t in by_title)
+    shelf = "".join(B.card(by_title[t], TONES[i % 4]) for i, t in enumerate(GUIDE_PRODUCTS[:2]) if t in by_title)
     shelf_sec = f'''<section class="wrap block" id="shop-claude" aria-labelledby="shelf-h">
   {B.head("More Claude Guides", "Want to go deep on one thing? These walk you through it step by step.", "shelf-h", eyebrow="Shop my Claude guides")}
   <div class="grid">{shelf}</div>
 </section>'''
 
-    guides = "".join(B.card(by_title[t], TONES[i % 4]) for i, t in enumerate(GUIDE_PRODUCTS[3:]) if t in by_title)
+    guides = "".join(B.card(by_title[t], TONES[i % 4]) for i, t in enumerate(GUIDE_PRODUCTS[2:]) if t in by_title)
     frees = "".join(B.card(by_title[t], "free") for t in FREE_PRODUCTS if t in by_title)
     bts_cta = f'''<div class="cta-box">
       <a class="cta-cover" href="{e(BTS)}" target="_blank" rel="noopener"><img src="../covers/bts.webp" alt="The Teacher Toolkit Drive" loading="lazy"></a>
@@ -595,7 +603,7 @@ def build_page():
   <div class="grid" style="margin-top:18px">{frees}</div>
 </section>'''
 
-    # ---- my 3 Claude products, near the bottom ----
+    # ---- my 4 Claude products, near the bottom ----
     def claude_card(p):
         bl = "".join(f"<li>{e(x)}</li>" for x in p["bullets"])
         extra = B.peek(p["reel"][0], p["reel"][1]) if p.get("reel") else ""
@@ -619,8 +627,9 @@ def build_page():
     for p in prods:
         p["bullets"] = [b.replace("47 ready-to-run shortcuts", "47 ready-to-run shortcuts") for b in p["bullets"]]
     claude_sec = f'''<section class="wrap block claude-shop" id="claude-products" aria-labelledby="cp-h">
-  {B.head("My Claude Products", "The three things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Built with Claude, used every week")}
+  {B.head("My Claude Products", "The four things I built with Claude and use EVERY week. $27 each, and you can add a second one at checkout for $24.", "cp-h", eyebrow="Built with Claude, used every week")}
   <div class="claude-grid">{"".join(claude_card(p) for p in prods)}</div>
+  <p class="claude-pkg">Want ALL of my Claude guides? {B.a(TC + "claude-package/", "Get My CLAUDE Package for $57.", "claude-pkg-link")}</p>
 </section>'''
 
     qr = "".join(f'<a class="qrcard" href="{e(u)}" target="_blank" rel="noopener"><span class="qr-scan">Scan to follow</span><img src="img/qr-{k}.png" alt="{e(n)} QR code" loading="lazy"><b>{e(n)}</b><small>{e(h)}</small></a>'

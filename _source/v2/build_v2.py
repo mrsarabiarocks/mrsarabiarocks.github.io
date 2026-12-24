@@ -42,7 +42,9 @@ IDX, seen = [], set()
 def add(t, u, sec, img="", k=""):
     if t in seen: return
     seen.add(t); IDX.append(dict(t=t, u=u, s=sec, i=img, k=low(t, sec, k)))
-for p in V["products"]: add(p["t"], p["u"], "Claude for teachers", p["img"], "claude ai " + p["hook"] + " " + p["d"])
+for p in V["products"]: add(p["t"], p["u"], "Claude for teachers", p["img"], "claude ai " + p["hook"] + " " + p["d"] + " " + p.get("kw", ""))
+add("My CLAUDE Package", "https://mrsarabiarocks.thrivecart.com/claude-package/", "Bundles", "covers/claude-package.webp", "claude ai all guides bundle package deal")
+add("The Everything Bundle", "https://mrsarabiarocks.thrivecart.com/everything-bundle/", "Bundles", "covers/everything-bundle.webp", "claude ai pbl toolkit drive all bundle package deal")
 add("Free Claude Guide", "/free-claude-guide/", "Free", "", "claude ai free guide prompts beginner")
 add("Learn Claude With Me in 10 Days", "/learn-claude-in-10-days/", "Free", "", "claude ai free 10 day challenge course beginner prompts")
 for m in V["month"]: add(m["t"], m["u"], "January: Black Excellence Month", m["img"], m["d"] + " black history excellence")
