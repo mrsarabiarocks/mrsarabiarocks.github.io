@@ -30,8 +30,8 @@ BEST_SELLER = {
     "headline": "The PBL Google Drive",
     "body": "50+ full project based learning units and resources for grades 5 to 12, all in ONE growing Google Drive. Grab it once, and every new project I add is yours too. If you only get one thing from me, make it this one!",
     "stats": ["50+ full units and resources", "Grades 5 to 12", "Grows every year, and new additions are yours free"],
-    "inside_doc": "https://docs.google.com/document/d/1lqK2REW80vdM4bStOoN_afZO_wwGnZWh9qSo5O2NOmc/edit?usp=drive_link",
-    "tour_video": "https://drive.google.com/file/d/1QHhqmserRXeZ7XYPdSUtxJWYYHdGAVNk/view?usp=drive_link",
+    "inside_doc": TC + "pbl-growing-drive/",
+    "tour_video": TC + "pbl-growing-drive/",
     "img": "pbl",
     "url": TC + "pbl-growing-drive/",
     "reel": ig("Ddq95n9D9z3"),
@@ -124,13 +124,13 @@ PRODUCTS = [
     dict(s="history", t="MYTHBUSTERS: Ancient Greece", d="Students bust (or confirm!) Greek myths using claim, evidence, reasoning.", u=T+"MYTHBUSTERS-Ancient-Greece-Edition-using-CER-5310535", tpt=True, img="tpt5310535", kw="greece cer pbl myths"),
 
     # Projects
-    dict(s="projects", t="Project Based Learning Google Drive", d="My #1 best seller! 50+ full PBL units and resources for grades 5 to 12 in one growing Drive.", u=TC + "pbl-growing-drive/", img="pbl", best=True, doc="https://docs.google.com/document/d/1lqK2REW80vdM4bStOoN_afZO_wwGnZWh9qSo5O2NOmc/edit?usp=drive_link", tour="https://drive.google.com/file/d/1QHhqmserRXeZ7XYPdSUtxJWYYHdGAVNk/view?usp=drive_link", kw="pbl project based learning drive bundle best seller"),
+    dict(s="projects", t="Project Based Learning Google Drive", d="My #1 best seller! 50+ full PBL units and resources for grades 5 to 12 in one growing Drive.", u=TC + "pbl-growing-drive/", img="pbl", best=True, kw="pbl project based learning drive bundle best seller"),
     dict(s="projects", t="SGN: Some Good News Newscast", d="Students find the GOOD news and broadcast it in their own newscast. A 5-day media literacy project.", u=TC + "some-good-news-sgn-newscast-project/", img="sgn", kw="media literacy pbl"),
 
     dict(s="projects", t="Shark Tank Inventor Project", d="The editable version of my Shark Tank project. Students invent, pitch, and defend.", u=T+"Editable-SHARK-TANK-Inventor-Project-5381643", tpt=True, img="tpt5381643", kw="pbl shark tank invention"),
 
     # Classroom setup
-    dict(s="setup", t="Teacher Toolkit Drive", d="Everything I use to run my classroom all year, in one Google Drive that keeps growing.", u=TC + "back-to-school-growing-drive/", r=ig("DZsWa_uDBBw"), img="bts", tour="https://drive.google.com/file/d/1rEnuz_vUuhykzUCSE13qe1e6TwAFw3R3/view?usp=drive_link", kw="back to school first week toolkit organization planning"),
+    dict(s="setup", t="Teacher Toolkit Drive", d="Everything I use to run my classroom all year, in one Google Drive that keeps growing.", u=TC + "back-to-school-growing-drive/", r=ig("DZsWa_uDBBw"), img="bts", kw="back to school first week toolkit organization planning"),
     dict(s="setup", t="Back to School Syllabus", d="An editable syllabus that's ready for your first week.", u=TC + "back-to-school-syllabus/", img="syllabus", kw="back to school"),
     dict(s="setup", t="Back to School Brochure", d="A cute Canva brochure for meet the teacher and back to school night.", u=TC + "backtoschool-brochure/", img="brochure", kw="back to school parents canva"),
     dict(s="setup", t="Editable Upper Grade Classroom Decor", d="Decor made for middle and high school walls. No baby stuff!", u="https://www.teacherspayteachers.com/Product/EDITABLE-Upper-Grade-Classroom-Decor-Middle-Junior-High-High-School-9888991", tpt=True, img="decor", kw="decor posters"),
@@ -346,7 +346,7 @@ TOOLKIT = {
     "body": "Agenda slides, planning templates, annotation guides, icebreakers, classroom setup, and all my AI guides in ONE Google Drive that keeps growing. It's how I stay in charge of my plans instead of the other way around.",
     "img": "bts",
     "url": TC + "back-to-school-growing-drive/",
-    "tour": "https://drive.google.com/file/d/1rEnuz_vUuhykzUCSE13qe1e6TwAFw3R3/view?usp=drive_link",
+    "tour": TC + "back-to-school-growing-drive/",
     "reel": ig("DZsWa_uDBBw"),
 }
 
