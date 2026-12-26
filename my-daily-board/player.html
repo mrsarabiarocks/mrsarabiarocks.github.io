@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>My Daily Board video player</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<script>
+/* My Daily Board uses this page to play YouTube videos when the board is opened as a file.
+   It only ever shows YouTube's own player. */
+const q = new URLSearchParams(location.search), id = q.get("v") || "", list = q.get("list") || "", at = parseInt(q.get("start")) || 0;
+const src = /^[\w-]{11}$/.test(id) ? id + "?rel=0" + (at ? "&start=" + at : "") : /^[\w-]+$/.test(list) ? "videoseries?list=" + list + "&rel=0" : "";
+if (src) {
+  const f = document.createElement("iframe");
+  f.title = "YouTube video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin"; f.src = "https://www.youtube-nocookie.com/embed/" + src;
+  document.body.append(f); parent.postMessage("my-daily-board-player", "*");
+}
+</script>
+</body>
+</html>
