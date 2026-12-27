@@ -11,7 +11,7 @@
 .t26-soc{display:flex;gap:6px}
 .t26-soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;background:#fff;color:#111;border:2px solid #111;text-decoration:none;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
 .t26-soc a:hover{background:#111;color:#fff;transform:translate(-2px,-3px)}
-.t26-soc svg{width:20px;height:20px}
+.t26-soc svg{width:24px;height:24px}
 .t26-menu-btn{min-height:44px;padding:0 16px;background:#F04BA7;color:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
 .t26-menu-btn:hover{transform:translate(-2px,-3px)}
 .t26-panel{position:absolute;right:max(24px,calc((100% - 1200px) / 2 + 24px));top:64px;z-index:70;background:#fff;border:2.5px solid #111;box-shadow:6px 6px 0 #111;padding:10px;display:flex;flex-direction:column;min-width:250px}
