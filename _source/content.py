@@ -149,7 +149,6 @@ PRODUCTS = [
     dict(s="teacher", t="PBL Backwards Planning with Claude", d="Start with the final project and let Claude help you plan backwards.", u=TC + "pbl-backwards-planning-with-claude/", r=ig("DZdWKfXh55X"), img="pblclaude", kw="ai pbl claude"),
     dict(s="teacher", t="Digital Lesson Planner", d="Plan lessons and track accommodations and behavior, all in one place.", u=TC + "ai--digital-tools/", img="planner", kw="planner accommodations behavior google"),
     dict(s="teacher", t="How I Use Claude to Run My Business", d="24 shortcuts for making content, selling your stuff, pitching brands, and keeping it all straight. For teachers, creators, and anyone with something to sell.", u=TC + "using-claude-to-run-a-teacher-business/", r=ig("Dd-vBqSTP80"), img="claudebusiness", kw="ai claude business sell content brand deals creator pricing"),
-    dict(s="teacher", t="AI and Digital Tools Masterclass", d="My self-paced PD with video tutorials and templates. This is what teacher PD should look like!", u=TC + "aidigital-tools-pd-self-paced/", r=ig("DZsWa_uDBBw"), cv="AI Masterclass", kw="ai pd professional development"),
 
     # Free
     dict(s="free", t="PBL Prompt Guide", d="AI prompts to plan project based learning fast.", u=TC + "pblpromptguide/", img="pblprompt", kw="ai pbl"),
