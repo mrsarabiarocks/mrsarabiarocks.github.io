@@ -37,6 +37,22 @@ TOP = [
  (1, "The Lottery", "Shirley Jackson", (7, 12), "Suspense", "The Roman Empire of disturbing short stories. Say nothing. Just let them read.", "We make memes about it (yes, really)", "Get the meme lesson FREE", TC + "the-lottery-meme--lesson-activity/", "lottery"),
 ]
 
+# Michaela's ranked top 10 projects (sent 2026-12-28), in their own words
+# rank, project, pairs with, pitch, button words, link, cover, small extra link (words, link)
+OUTSIDERS = TC + "outsiders-novel-study/"
+PROJECTS = [
+ (10, "Poetry to Persuade", "Prisoner of My Country", "My students write poetry that actually argues something. It's persuasive writing, but make it poetry.", "Get it in the PBL Drive", DRIVE, None, None),
+ (9, "The Slam Letter", "Hamilton vs. Jefferson and the Cabinet Battles", "Two characters who can't stand each other write each other a letter. In history, it's Hamilton versus Jefferson during Washington's biggest dilemmas. You know I had to.", "Get it in the PBL Drive", DRIVE, "tpt10763118", None),
+ (8, "The Real Estate Brochure", "The Fall of the House of Usher", "Students track every feature of that house and what it symbolizes, then try to SELL it. Disclaimer page required.", "Get the Usher unit", TC + "poe-usher-mini-unit-fully-editable/", "usher", None),
+ (7, "The Multiple Intelligences Unit", "a character who figures out who they are, like Ponyboy in The Outsiders", "My students learn how THEY learn best.", "Get it in the PBL Drive", DRIVE, None, ("Teaching The Outsiders? Get my novel study", OUTSIDERS)),
+ (6, "The Some Good News Newscast", "any feel-good story where the focus is the good", "My students become news anchors, and honestly, we all need more good news.", "Get the newscast project", TC + "some-good-news-sgn-newscast-project/", "sgn", None),
+ (5, "Figurative Language in Music", "any well-written story, but Bradbury is the king of figurative language", "Students find it in the story, then find it in the songs they actually listen to.", "Get it in the PBL Drive", DRIVE, "tpt9746836", None),
+ (4, "The TIME Magazine Character Feature", "any short story, but I love it as a novel summative", "Who's the person of the year in your book, and WHY?", f"Get the choice project, {ANY_PRICE}", ANY, None, None),
+ (3, "The Movie Premiere Poster", "The Tell-Tale Heart", "Tagline, cast, critic quotes, the whole thing. My absolute favorite to hang in the hallway.", "Get the Tell-Tale Heart unit", TC + "poe-tell-tale-heart/", "telltale", None),
+ (2, "The Allegory Connection Flipbook", "The Masque of the Red Death", "One story can stand for an entire idea: seven rooms, seven stages of life, one uninvited guest. The writing that comes out of this one is SO deep, and the final product? Obsessed.", "Get the Masque unit", TC + "masque-of-the-red-death/", "masque", None),
+ (1, "The One-Pager", "any novel or short story", "I know. \"Overdone.\" Not when it's a summative you build with your students over weeks and weeks. By the end, that one page holds everything they learned about the book. Nothing beats it.", f"Get the choice project, {ANY_PRICE}", ANY, "novel", None),
+]
+
 # title, author, grades, genre, hook, project, button words, link
 UNITS = [
  ("The Fall of the House of Usher", "Edgar Allan Poe", (8, 12), "Horror", "A crumbling house, a very unwell family, and a guest who should have left.", "House for Sale brochure", "Get the Usher unit", TC + "poe-usher-mini-unit-fully-editable/"),
@@ -245,6 +261,13 @@ def top(i, s):
             f'<div class="tx"><h3>{e(t)}</h3><p class="by">{e(a)} · {grades(g)} · {genre}</p><p>{e(hook)}</p>'
             f'<p class="proj"><strong>Teach it for {TEACH[t][0].lower()}:</strong> {e(WHY[t])}</p>{act}</div></li>')
 
+def project(i, s):
+    n, t, pair, pitch, words, u, img, extra = s
+    pic = f'<img src="/covers/{img}.webp" alt="" loading="lazy">' if img else f'<b class="blk">{e(t)}</b>'
+    more = f'<p class="soon">{link(extra[1], extra[0], "")}</p>' if extra else ""
+    return (f'<li class="top"><div class="pic" style="background:{TINT[(i + 1) % 4]}">{pic}<span class="num blk">{n}</span></div>'
+            f'<div class="tx"><h3>{e(t)}</h3><p class="proj"><strong>Pair it with:</strong> {e(pair)}</p><p>{e(pitch)}</p>{link(u, words)}{more}</div></li>')
+
 def card(t, a, g, genre, hook, proj, words, u):
     bands = [b for b, (lo, hi) in {"56": (5, 6), "78": (7, 8), "912": (9, 12)}.items() if g[0] <= hi and g[1] >= lo]
     k = f"{t} {a} {genre} {' '.join(TEACH[t])}".lower().replace("é", "e").replace("'", "")
@@ -339,7 +362,7 @@ $('clear').addEventListener('click',()=>{Object.assign(st,{q:'',g:'',m:'',l:'',p
 $('showall').addEventListener('click',()=>{open=true;run();its[first].querySelector('a').focus({preventScroll:true})});run()}""" % ready
 
 URL = "https://mrsarabiarocks.com/short-stories/"
-head = ns["header"]([("My top 10", "#top-ten"), ("Find a story", "#find"), ("One project for any story", "#any")])
+head = ns["header"]([("My top 10 stories", "#top-ten"), ("My top 10 projects", "#top-projects"), ("Find a story", "#find"), ("One project for any story", "#any")])
 page = f"""<!DOCTYPE html>
 <html lang="en" class="t26-stories">
 <head>
@@ -364,7 +387,7 @@ page = f"""<!DOCTYPE html>
 <div class="hero"><div class="wrap"><div>
 <h1 class="blk"><span class="scr">the must-have list</span>Short stories they'll never forget</h1>
 <p>{total} short stories for grades 5 to 12. See what each one teaches best, and grab the project if I have one.</p>
-<div class="go"><a class="btn big" href="#top-ten">See my top 10</a>{link(DRIVE, f"Get every project, {DRIVE_PRICE}", "btn ghost big")}</div>
+<div class="go"><a class="btn big" href="#top-ten">My top 10 stories</a><a class="btn big" href="#top-projects">My top 10 projects</a>{link(DRIVE, f"Get every project, {DRIVE_PRICE}", "btn ghost big")}</div>
 </div><div class="pile" aria-hidden="true"><img src="/covers/telltale.webp" alt=""><img src="/covers/monkey.webp" alt=""><img src="/covers/lottery.webp" alt=""></div></div></div>
 
 <div class="find"><div class="wrap"><h2 class="blk">Find your story</h2><form class="bar" id="topbar" role="search">
@@ -376,6 +399,9 @@ page = f"""<!DOCTYPE html>
 
 <section class="s" id="top-ten"><div class="wrap"><h2 class="blk">The most disturbing, ranked</h2><p class="sub">My top 10 from the video, and the project I pair with each one.</p>
 <ol class="tops">{"".join(top(i, s) for i, s in enumerate(TOP))}</ol></div></section>
+
+<section class="s blue" id="top-projects"><div class="wrap"><h2 class="blk">My favorite projects, ranked</h2><p class="sub">My top 10 projects, and the stories I pair them with.</p>
+<ol class="tops">{"".join(project(i, s) for i, s in enumerate(PROJECTS))}</ol></div></section>
 
 <section class="s pink" id="drive"><div class="wrap deal"><img src="/covers/pbl.webp" alt="The PBL Google Drive"><div><h2 class="blk">Want more than 5 or 6 of these?</h2>
 <p>Just get the Drive! My projects are $5 to $6 each on TPT. The PBL Google Drive is {DRIVE_PRICE} for 50+ projects, and every new story unit I make goes in there too. One payment, access for life.</p>
